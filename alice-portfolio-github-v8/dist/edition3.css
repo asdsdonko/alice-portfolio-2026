@@ -1,0 +1,201 @@
+/* Third edition: a sequence of independently art-directed, full-bleed posters. */
+:root{--print-red:#bf3027;--print-blue:#29468c;--print-yellow:#e9b943;--print-black:#24211d;--print-paper:#f0e7d2}
+.opening-inspo{position:absolute;z-index:5;right:2%;top:4.6%;color:var(--ivory);background:var(--black);font:700 12px/1.2 Arial,sans-serif;letter-spacing:.045em;padding:6px 8px;border-bottom:1px solid var(--ivory)}
+.opening-inspo:hover{color:var(--yellow)}
+.art-index{background:var(--black);overflow:hidden}
+.index-collage{width:100%;aspect-ratio:1440/760;position:relative;overflow:hidden;isolation:isolate;min-height:360px}
+.collage-back{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transition:transform .65s cubic-bezier(.2,.72,.35,1);will-change:transform}
+.index-collage:has(.art-link:hover) .collage-back{transform:scale(1.023)}
+.art-link{position:absolute;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.14;text-transform:uppercase;letter-spacing:.04em;font-weight:900;font-size:clamp(15px,1.8vw,29px);padding:15px 21px;transition:transform .35s cubic-bezier(.22,.7,.3,1),background .25s,color .25s;max-width:32%;border:2px solid currentColor}
+.art-link span:first-child{min-width:0;overflow-wrap:normal}
+.link-symbol{font:400 1.5em/1 Georgia,serif}
+.nav-work{left:3.6%;top:7.5%;transform:rotate(-8deg);color:var(--black);background:var(--ivory);width:auto;max-width:36%}
+.nav-work:hover{transform:rotate(-13deg) scale(1.05);background:var(--yellow)}
+.nav-design{right:4%;bottom:9%;color:var(--ivory);background:var(--blue);transform:rotate(-9deg);min-width:17%}
+.nav-design:hover{transform:rotate(-3deg) scale(1.08);background:var(--red)}
+.nav-person{left:3%;bottom:7.8%;color:var(--ivory);background:var(--black);transform:rotate(7deg);min-width:17%}
+.nav-person:hover{transform:rotate(0deg) scale(1.08);background:var(--red)}
+.nav-inspo{right:3%;top:6%;color:var(--ivory);background:var(--blue);transform:rotate(-5deg);max-width:36%;min-width:19%}
+.nav-inspo:hover{transform:rotate(4deg) scale(1.04);background:var(--red)}
+.contact-cut{height:clamp(78px,11vw,146px);display:grid;grid-template-columns:1.15fr .75fr 1.25fr 1fr;gap:7px;padding:16px 5px;background:var(--black);position:relative;overflow:hidden}
+.contact-cut:before,.contact-cut:after{position:absolute;content:"";height:7px;left:0;right:0;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--ivory) 8px 25px,transparent 25px 38px);z-index:2}
+.contact-cut:before{top:4px}.contact-cut:after{bottom:4px}.cut-frame{filter:grayscale(1) contrast(1.15)}
+.photo.new1{background-image:url('assets/new-1.jpg')}.photo.new2{background-image:url('assets/new-2.jpg')}.photo.new3{background-image:url('assets/new-3.jpg')}
+/* Each page has a different graphic cover instead of a shared navigation/header template. */
+.chapter-collage{position:relative;aspect-ratio:1440/760;min-height:360px;max-height:72svh;overflow:hidden;background:var(--black);color:var(--ivory);isolation:isolate}
+.chapter-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill}
+.chapter-collage .chapter-mast{position:absolute;z-index:2;inset:0 0 auto;display:flex;border:0;background:none;padding:22px 3.5%;pointer-events:none}
+.chapter-collage .chapter-mast>*{pointer-events:auto}
+.chapter-collage .mast-home{background:var(--black);color:var(--ivory);border:1px solid var(--ivory);padding:9px 12px;transform:rotate(-5deg);font-size:13px}
+.chapter-collage .mast-home:hover{background:var(--red)}
+.chapter-collage .chapter-language{background:var(--black);padding:3px;transform:rotate(4deg)}
+.chapter-collage .chapter-language button{border:0;color:var(--ivory)}.chapter-collage .chapter-language button[aria-pressed=true]{color:var(--black);background:var(--yellow)}
+.chapter-collage .chapter-header{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:18px 3.5% 23px;display:flex;align-items:end;justify-content:space-between;background:transparent;color:var(--ivory);pointer-events:none}
+.chapter-collage .chapter-header p{font-size:13px;max-width:48%;letter-spacing:.08em;color:var(--ivory);text-shadow:0 1px 2px #000}
+.chapter-collage .chapter-header h1{font-size:clamp(26px,3.5vw,48px);margin:0;text-align:right;transform:rotate(-3deg);color:var(--ivory);max-width:65%;text-shadow:0 1px 2px #000}
+/* Work: three separate covers, unequal scale and open caption space. */
+.chapter-page .work-gallery{display:grid;grid-template-columns:58% 42%;background:var(--yellow);border:0;gap:0;overflow:hidden}
+.work-gallery>.project-spread{display:flex;flex-direction:column;align-items:stretch;border:0;min-height:0;position:relative}
+.work-gallery>.project-spread:first-child{grid-column:1/-1;display:grid;grid-template-columns:71% 29%;background:var(--red);border-bottom:7px solid var(--black)}
+.work-gallery>.project-spread:first-child .project-info{background:var(--ivory);justify-content:end;padding:36px 10%}
+.work-gallery>.project-spread:nth-child(2){grid-column:1;grid-row:2;padding:0 0 0 0;background:var(--yellow);border-right:7px solid var(--black)}
+.work-gallery>.project-spread:nth-child(3){grid-column:2;grid-row:2;background:var(--blue);padding-top:55px;border-top:7px solid var(--black)}
+.visual-project{isolation:isolate;position:relative;display:block;overflow:hidden;padding:0;min-height:0;height:auto;aspect-ratio:1000/520;background:var(--black)}
+.project-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.7,.4,1)}
+.visual-project:hover .project-art{transform:scale(1.045)}
+.work-gallery>.project-spread:first-child .visual-project{align-self:stretch;aspect-ratio:auto;min-height:450px}
+.work-gallery>.project-spread:nth-child(2) .visual-project{aspect-ratio:1.4;min-height:0}
+.work-gallery>.project-spread:nth-child(3) .visual-project{aspect-ratio:1.4;min-height:0}
+.work-gallery .project-info,.design-gallery .project-info{padding:26px 6% 32px;justify-content:flex-start;min-width:0}
+.work-gallery .project-info h2,.design-gallery .project-info h2{font:600 clamp(22px,2.1vw,29px)/1.17 Georgia,serif;letter-spacing:-.045em;margin:12px 0;overflow-wrap:normal}
+.work-gallery>.project-spread:nth-child(2) .project-info{background:var(--yellow);color:var(--black);flex:1}
+.work-gallery>.project-spread:nth-child(3) .project-info{background:var(--blue);color:var(--ivory);flex:1}
+.work-page .chapter-bottom{background:var(--black);color:var(--ivory);border-top:1px solid var(--ivory)}
+/* Design gallery has a real open-ended display area, not empty project cards. */
+.design-gallery{background:var(--red);border-top:0;display:block}
+.design-gallery>.project-spread{display:grid;grid-template-columns:64% 36%;border:0;border-bottom:7px solid var(--black)}
+.design-gallery>.project-spread .project-info{background:var(--pink);justify-content:center;padding:30px 8%}
+.design-gallery>.project-spread .visual-project{aspect-ratio:auto;min-height:390px}
+.design-add{background:var(--yellow);border-bottom:7px solid var(--black);min-height:130px!important;padding:28px 5%}
+.design-add .small-link{font-size:15px}
+.draft-project .draft-art{min-height:340px}.draft-project .project-info{background:var(--paper)}
+/* About: silhouette, stills, and biography in distinct registers. */
+.about-editorial{display:grid;grid-template-columns:61% 39%;background:var(--ivory);min-height:0}
+.about-photo-set{position:relative;grid-template-columns:55% 45%;grid-template-rows:55% 45%;background:var(--red);padding:0;gap:0;min-height:580px;overflow:hidden;border-right:9px solid var(--black)}
+.about-photo-set>.still:first-child{grid-column:1/-1;min-height:0;filter:grayscale(1) contrast(1.15);background-position:center;position:relative}
+.about-photo-set>.still:first-child:after{content:"";position:absolute;inset:0;background:radial-gradient(#24211d 0.7px,transparent 1.8px) 0 0/5px 5px;mix-blend-mode:multiply;opacity:.35}
+.about-photo-set>.still:nth-child(2){position:relative;min-height:0;clip-path:polygon(0 0,100% 0,75% 100%,0 100%);filter:grayscale(1);background-position:45%}
+.about-photo-set>.still:nth-child(3){position:relative;min-height:0;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);background-position:center;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.3)}
+.about-bio{padding:42px 8% 40px;background:var(--yellow);justify-content:center}
+.about-bio p{font:18px/1.6 Georgia,serif;max-width:460px}
+.about-bio .image-disclaimer{font-size:12px;color:var(--black)}
+.about-interests{background:var(--blue);color:var(--ivory);padding:24px 0 0}
+.about-interests h2{padding:0 4%;font-size:27px;margin:0 0 18px}
+.interest-roll{gap:5px;grid-template-columns:1.2fr .75fr 1.05fr;background:var(--black);padding:15px 5px;position:relative}
+.interest-roll:before,.interest-roll:after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,transparent 0 9px,var(--ivory) 9px 24px,transparent 24px 38px)}
+.interest-roll:before{top:4px}.interest-roll:after{bottom:4px}.interest .still{aspect-ratio:2.2;min-height:130px}.interest span{padding:12px 5px}
+.about-page .chapter-bottom{background:var(--red);color:var(--ivory)}
+/* The reference chapter is a personal sourcebook: optical, type, concrete poetry, Brazilian collage, Italian geometry and cinema. */
+.inspo-lede{display:grid;grid-template-columns:19% 81%;background:var(--ivory);padding:0;border:0;min-height:175px;align-items:center}
+.inspo-lede-symbol{height:100%;min-height:176px;display:grid;place-items:center;background:var(--red);color:var(--ivory);font:bold italic clamp(85px,12vw,176px)/.85 Georgia,serif;transform:skewX(-4deg);overflow:hidden}
+.inspo-lede p{padding:25px 5%;font:19px/1.55 Georgia,serif;max-width:900px;margin:0}
+.reference-list{display:grid;grid-template-columns:repeat(12,1fr);gap:0;background:var(--black);border:0;overflow:hidden}
+.reference-list .inspo-spread{display:flex;flex-direction:column;min-width:0;min-height:0;border:0;overflow:hidden}
+.reference-list .inspo-spread:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:65% 35%;border-top:7px solid var(--black);border-bottom:7px solid var(--black)}
+.reference-list .inspo-spread:nth-child(1) .reference-visual{min-height:420px;grid-column:1;grid-row:1}
+.reference-list .inspo-spread:nth-child(1) .reference-copy{grid-column:2;grid-row:1;background:var(--yellow)}
+.reference-list .inspo-spread:nth-child(2){grid-column:1/-1;display:grid;grid-template-columns:35% 65%;border-bottom:7px solid var(--black)}
+.reference-list .inspo-spread:nth-child(2) .reference-visual{grid-column:2;grid-row:1;min-height:405px}.reference-list .inspo-spread:nth-child(2) .reference-copy{grid-column:1;grid-row:1;background:var(--red);color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(3){grid-column:1/7;border-right:7px solid var(--black);border-bottom:7px solid var(--black);background:var(--blue);color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(4){grid-column:7/13;border-bottom:7px solid var(--black);background:var(--yellow);color:var(--black)}
+.reference-list .inspo-spread:nth-child(3) .reference-copy{background:var(--blue);color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(4) .reference-copy{background:var(--yellow);color:var(--black)}
+.reference-list .inspo-spread:nth-child(3) .reference-visual,.reference-list .inspo-spread:nth-child(4) .reference-visual{height:clamp(260px,34vw,465px);min-height:0;position:relative}
+.reference-list .inspo-spread:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:42% 58%;border-bottom:7px solid var(--black)}
+.reference-list .inspo-spread:nth-child(5) .reference-visual{grid-column:2;grid-row:1;min-height:340px}.reference-list .inspo-spread:nth-child(5) .reference-copy{grid-column:1;grid-row:1;background:var(--pink);color:var(--black)}
+.reference-list .inspo-spread:nth-child(6){grid-column:1/-1;display:flex;flex-direction:column;border-bottom:7px solid var(--black)}
+.reference-list .inspo-spread:nth-child(6) .reference-visual{min-height:310px}.reference-list .inspo-spread:nth-child(6) .reference-copy{background:var(--red);color:var(--ivory);display:grid;grid-template-columns:1fr 2fr;align-items:start;column-gap:35px}
+.reference-list .inspo-spread:nth-child(6) .reference-copy p{grid-column:2;grid-row:1/3}.reference-list .inspo-spread:nth-child(6) .reference-copy .small-link{grid-column:1;grid-row:2}
+.reference-copy{padding:32px 8%;justify-content:center;flex:1}
+.reference-copy h2{font:italic 600 clamp(26px,3vw,41px)/1.15 Georgia,serif;letter-spacing:-.05em;transform:rotate(-4deg);margin:0 0 16px}
+.reference-copy p{font:18px/1.58 Georgia,serif;margin:0 0 21px;max-width:690px}
+.reference-copy .small-link{font-size:13px;line-height:1.4;max-width:100%}
+.interactive-study h2{font:italic 27px Georgia,serif;transform:rotate(-2deg);transform-origin:left center}
+.edition-footer{border-top:1px solid var(--ivory)}
+/* Mobile artwork remains compositional, with labelled entrances in their own solid patches. */
+@media(max-width:760px){
+  .opening-inspo{font-size:10px;top:5%;right:1%;padding:4px 5px}
+  .index-collage{aspect-ratio:1.12;min-height:0;max-height:520px}
+  .collage-back{object-fit:fill}
+  .art-link{max-width:48%;font-size:14px;padding:9px 11px;gap:7px}
+  .nav-work{left:3%;top:7%;max-width:49%}.nav-design{right:3%;bottom:9%}.nav-person{left:2%;bottom:8%}.nav-inspo{right:3%;top:5%;max-width:46%}
+  .contact-cut{height:83px}
+  .chapter-collage{aspect-ratio:1.04;min-height:0;max-height:470px}
+  .chapter-collage .chapter-mast{padding:12px 3%}
+  .chapter-collage .mast-home{font-size:11px;padding:7px 9px}
+  .chapter-collage .chapter-language button{font-size:11px;padding:6px 8px}
+  .chapter-collage .chapter-header{padding:12px 4% 16px}
+  .chapter-collage .chapter-header p{font-size:11px;max-width:42%}
+  .chapter-collage .chapter-header h1{font-size:clamp(23px,5vw,31px);max-width:60%}
+  .chapter-page .work-gallery{display:block}
+  .work-gallery>.project-spread:first-child,.work-gallery>.project-spread:nth-child(n+2),.design-gallery>.project-spread{display:flex;flex-direction:column;padding:0;border-right:0;border-top:0;border-bottom:6px solid var(--black)}
+  .work-gallery>.project-spread:first-child .visual-project,.design-gallery>.project-spread .visual-project{aspect-ratio:1.65;min-height:0}
+  .work-gallery>.project-spread:nth-child(n+2) .visual-project{aspect-ratio:1.65}
+  .work-gallery .project-info,.design-gallery .project-info,.work-gallery>.project-spread:first-child .project-info{padding:23px 5%}
+  .design-add{min-height:100px!important;padding:22px 5%}
+  .about-editorial{display:flex;flex-direction:column}
+  .about-photo-set{min-height:390px;border-right:0}
+  .about-bio{padding:25px 5%}
+  .interest-roll{padding:12px 4px}
+  .interest .still{min-height:76px}.interest span{font-size:10px;padding:8px 4px}
+  .inspo-lede{grid-template-columns:19% 81%;min-height:0}
+  .inspo-lede-symbol{font-size:80px}.inspo-lede p{font-size:17px;padding:20px 5%}
+  .reference-list{display:block}
+  .reference-list .inspo-spread:nth-child(n+1){display:flex;flex-direction:column;border-right:0;border-bottom:6px solid var(--black)}
+  .reference-list .inspo-spread:nth-child(n+1) .reference-visual{min-height:0;height:270px}
+  .reference-list .inspo-spread:nth-child(n+1) .reference-copy{display:flex;padding:25px 5%;min-width:0}
+  .reference-copy p{font-size:17px}
+  .reference-copy h2{font-size:29px}
+  .inspo-film .still{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.collage-back,.art-link,.project-art{transition:none!important}}
+
+/* Contain the intentionally skewed cut-paper edges within the canvas. */
+html,body{max-width:100%;overflow-x:clip}
+
+/* Full-bleed cinema framing. Keep the artwork's native proportions and crop,
+   rather than allowing the SVG's aspect ratio to introduce accidental bars. */
+.chapter-collage{
+  width:100%;
+  flex:none;
+}
+.chapter-art{
+  object-fit:cover;
+  object-position:center bottom;
+}
+.collage-back{
+  object-fit:cover;
+  object-position:center center;
+}
+/* The chapter's dark title band is part of the artwork, not an outer margin. */
+@media(max-width:760px){
+  .chapter-art{object-position:52% bottom}
+  .collage-back{object-position:center}
+}
+
+/* Editorial personal images: deliberately infrequent, contextual, and
+   printed with only a light screen texture rather than extreme close-ups. */
+.poster .hero-photo{
+  background-image:url('assets/original-opening.svg');
+  background-size:cover;
+  background-position:43% 48%;
+  filter:none;
+}
+.hero-print{
+  opacity:.06;
+  background-size:4px 4px;
+}
+.photo.personal-camera{
+  background-image:url('assets/editorial-camera.svg');
+  background-size:cover;
+  background-position:50% 50%;
+}
+.about-photo-set>.still.personal-camera{
+  background-color:var(--black);
+  mix-blend-mode:normal;
+  filter:none;
+  background-position:50% 52%;
+}
+@media(max-width:760px){
+  .poster .hero-photo{background-position:35% 48%}
+}
+
+/* Hold the frame steady: navigation moves, the photographs do not zoom. */
+.film-cell:hover .photo,.visual-project:hover .project-art,.index-collage:has(.art-link:hover) .collage-back{transform:none}
+.film-cell:hover .photo{filter:grayscale(1) contrast(1.25)}
+.interest .still{aspect-ratio:auto;height:clamp(150px,16vw,235px);min-height:0;max-height:none}
+@media(max-width:760px){.interest .still{height:82px;min-height:0;max-height:none}}
+
+/* Film contact print: preserve the camera framing and add a restrained screen texture. */
+.inspo-film .still.p0{background-image:url("assets/editorial-viewfinder.svg");background-position:50% 50%;filter:none;position:relative}
+.inspo-film .still.p0::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#181611 .7px,transparent 1px) 0 0/4px 4px;opacity:.16;mix-blend-mode:multiply}

@@ -1,0 +1,24 @@
+/* Optical compositions: independent letterforms crossing different axes. */
+.hero-art .title-overprint{pointer-events:none;mix-blend-mode:screen}
+.scrap-cover-montage .scrap-ink-overprint{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.scrap-ink-overprint span{position:absolute;display:block;font:italic 900 clamp(390px,61vw,1020px)/.89 Georgia,serif;letter-spacing:-.16em}
+.scrap-grignani .reference-visual::after{content:"G";position:absolute;pointer-events:none;right:28%;bottom:1%;color:transparent;-webkit-text-stroke:2px #7a6a38;font:italic 900 clamp(180px,25vw,430px)/.7 Georgia,serif;opacity:.54;transform:rotate(-28deg) skewX(-16deg);z-index:3;mix-blend-mode:multiply}
+.writing-overprint{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.writing-overprint span{position:absolute;font:italic 900 100px Georgia,serif;line-height:.85;letter-spacing:-.13em;white-space:nowrap}
+@media(max-width:760px){.scrap-grignani .reference-visual::after{right:21%;bottom:3%;opacity:.39}}
+/* Crossed axes, not duplicated registration: each shape has its own scale,
+   orientation and direction. No displaced duplicate, drop shadow or text shadow. */
+.scrap-cover-montage .scrap-ink-overprint{mix-blend-mode:normal}
+.scrap-ink-overprint span:first-child{top:-23%;left:37%;color:transparent;-webkit-text-stroke:2px #f1e8cf;opacity:.66;transform:rotate(-28deg) skewX(-17deg) scaleX(1.17)}
+.scrap-ink-overprint span:nth-child(2){left:3%;top:15%;font-size:clamp(250px,38vw,650px);font-family:Arial Black,Arial,sans-serif;font-style:normal;transform:rotate(73deg) skewX(15deg) scale(.76,1.1);color:#eab647;opacity:.28;-webkit-text-stroke:0;mix-blend-mode:multiply}
+.scrap-ink-overprint span:nth-child(3){left:72%;top:14%;font-size:clamp(220px,36vw,600px);transform:rotate(-73deg) skewX(-30deg) scale(.6,1.25);color:transparent;-webkit-text-stroke:3px #a7c9bc;opacity:.62}
+.writing-overprint span:first-child{left:39%;top:47%;font-size:clamp(200px,31vw,455px);transform:rotate(-39deg) skewX(-9deg) scale(.78,1.1);color:#ddc57a;opacity:.43}
+.writing-overprint span:nth-child(2){left:64%;top:22%;font-size:clamp(85px,14vw,220px);transform:rotate(78deg) skewX(-16deg) scale(.75,1.18);color:transparent;-webkit-text-stroke:2px #f0e7d2;opacity:.83}
+.writing-overprint span:nth-child(3){left:57%;top:62%;font-family:Arial Black,Arial,sans-serif;font-style:normal;font-size:clamp(78px,13vw,195px);transform:rotate(-18deg) skewX(23deg) scaleX(1.16);color:#b4cab8;opacity:.51;mix-blend-mode:screen}
+@media(max-width:760px){
+ .scrap-ink-overprint span:first-child{font-size:clamp(235px,76vw,520px);top:-5%;left:30%}
+ .scrap-ink-overprint span:nth-child(2){left:-10%;top:13%;font-size:clamp(190px,50vw,400px)}
+ .scrap-ink-overprint span:nth-child(3){left:67%;top:18%;font-size:clamp(136px,50vw,400px)}
+ .writing-overprint span:nth-child(2){left:62%;top:23%;font-size:clamp(66px,18vw,140px)}
+ .writing-overprint span:nth-child(3){left:50%;top:62%;font-size:clamp(58px,17vw,120px)}
+}

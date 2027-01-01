@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Alice Dos Santos — essays, film notes and other writing."><title>Writing · Alice Dos Santos</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="edition2.css"><link rel="stylesheet" href="edition3.css"><link rel="stylesheet" href="edition4.css"><link rel="stylesheet" href="edition5.css"><link rel="stylesheet" href="edition6.css"><link rel="stylesheet" href="edition7.css"></head>
+<body class="chapter-page writing-page">
+<a class="skip" href="#writingArchive" data-t="skipContent">Skip to content</a>
+<main id="chapter">
+<section class="writing-cover" aria-labelledby="writing-title">
+  <div class="writing-cover-red" aria-hidden="true"></div>
+  <div class="writing-cover-blue" aria-hidden="true"></div>
+  <div class="writing-cover-black" aria-hidden="true"></div>
+  <div class="writing-cover-book" aria-hidden="true"></div>
+  <div class="writing-cover-cafe" role="img" aria-label="Black and white photograph of Alice at a café"></div>
+  <div class="writing-overprint" aria-hidden="true"><span>e</span><span>scr</span><span>ita</span></div><svg class="writing-cover-type" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <path id="escritacurve" d="M 59 432 C 282 511 307 127 706 183 S 1159 551 1480 197"/>
+      <path id="writingcurve" d="M 103 536 C 300 666 544 590 745 499"/>
+      <pattern id="writingdots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.0" fill="#24211d"/></pattern>
+      <clipPath id="writingclip"><path d="M0 0H1440V760H0Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#writingclip)">
+      <g transform="translate(1050 164) rotate(-18)" stroke="#f0e7d2" fill="none" opacity=".9"><ellipse rx="139" ry="62" stroke-width="3"/><ellipse rx="154" ry="72" stroke-width="3"/><ellipse rx="169" ry="83" stroke-width="3"/><ellipse rx="184" ry="94" stroke-width="3"/><ellipse rx="200" ry="106" stroke-width="3"/><ellipse rx="218" ry="118" stroke-width="3"/></g>
+      <text fill="#24211d" font-family="Arial Black, Arial,sans-serif" font-size="254" font-weight="950" letter-spacing="-23"><textPath href="#escritacurve" startOffset="2%">escrita</textPath></text>
+      <text fill="#f0e7d2" font-family="Georgia,serif" font-size="162" font-weight="bold" font-style="italic" letter-spacing="-15"><textPath href="#writingcurve" startOffset="5%">writing</textPath></text>
+      <text x="1222" y="632" font-family="Georgia,serif" font-size="84" font-style="italic" font-weight="bold" fill="#e9b943" letter-spacing="-7" transform="rotate(-72 1222 632)">scrittura</text>
+      <path d="M14 22L239 18L218 82L0 95Z" fill="url(#writingdots)" opacity=".4"/>
+      <circle cx="715" cy="446" r="18" fill="#bf3027"/><circle cx="737" cy="472" r="10" fill="#bf3027"/>
+    </g>
+  </svg>
+  <div class="chapter-mast"><a class="mast-home" href="index.html" data-t="back">Opening titles</a><div class="chapter-language" role="group" aria-label="Language / Idioma / Lingua"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="pt" aria-pressed="false">PT</button><button data-lang="it" aria-pressed="false">IT</button></div></div>
+  <header class="writing-cover-caption"><h1 id="writing-title" data-t="writingHead">Writing</h1><p data-t="writingSubtitle">Essays, film notes &amp; other writing.</p></header>
+</section>
+<section class="writing-archive" id="writingArchive" aria-label="Writing archive">
+  <div class="archive-rail"><span data-t="writingPublished">Published writing</span><div class="archive-filters" id="archiveFilters" aria-label="Filter writing"><button data-category="all" aria-pressed="true" data-t="writingAll">All</button><button data-category="essay" aria-pressed="false" data-t="writingEssay">Essays</button><button data-category="film" aria-pressed="false" data-t="writingFilm">Film &amp; culture</button><button data-category="note" aria-pressed="false" data-t="writingNote">Notes</button></div></div>
+  <div class="archive-contents">
+    <div id="publishedWriting"></div>
+    <div id="writingEmpty" class="writing-empty"><span class="empty-glyph" aria-hidden="true">¶</span><p data-t="writingEmpty">Nothing published yet.</p></div>
+  </div>
+  <aside class="writing-workbench"><div><h2 data-t="writingDrafts">Draft notebook</h2><p data-t="writingLocal">Drafts stay in this browser; export one or send it to ChatGPT to publish it on the site.</p></div><button class="writing-action" id="newWriting" type="button" data-t="writingNew">New draft +</button></aside>
+  <div id="draftWriting" class="draft-writing"></div>
+</section>
+<dialog id="writingEditor" class="writing-dialog" aria-labelledby="writerHeading"><form id="writingForm" class="dialog-inner">
+  <button type="button" aria-label="Close" class="close-dialog" id="closeWriter">×</button><h2 id="writerHeading" data-t="writingNew">New draft +</h2>
+  <label><span data-t="writingTitle">Title</span><input id="writingTitle" required maxlength="180"></label>
+  <div class="writing-fields"><label><span data-t="writingKind">Category</span><select id="writingCategory"><option value="essay" data-t="writingEssay">Essays</option><option value="film" data-t="writingFilm">Film &amp; culture</option><option value="note" data-t="writingNote">Notes</option></select></label><label><span data-t="writingLanguage">Language</span><select id="writingLanguage"><option value="en">English</option><option value="pt">Português</option><option value="it">Italiano</option></select></label></div>
+  <label><span data-t="writingBody">Text</span><textarea id="writingBody" rows="16" maxlength="100000" required placeholder=""></textarea></label>
+  <p role="status" id="writerStatus"></p><button type="submit" class="writing-action" data-t="saveDraft">Save draft</button>
+</form></dialog>
+<dialog id="writingReader" class="writing-reader" aria-labelledby="readerTitle"><div class="reader-paper"><button class="close-dialog" id="closeReader" type="button" aria-label="Close">×</button><div id="readerMeta" class="reader-meta"></div><h2 id="readerTitle"></h2><div id="readerBody" class="reader-body"></div><button class="writing-action" type="button" id="exportWriting" data-t="writingExport">Export text</button></div></dialog>
+<footer class="edition-footer"><a class="monogram" href="index.html" aria-label="Opening titles">a.</a><nav aria-label="Page index"><a href="index.html" data-t="homeNav">Home</a><a href="work.html" data-t="workHead">Selected work</a><a href="design.html" data-t="designHead">Design</a><a href="writing.html" data-t="writingHead" aria-current="page">Writing</a><a href="about.html" data-t="aboutHead">About me</a><a href="inspiration.html" data-t="inspoHead">About this website</a></nav><div class="chapter-language" role="group" aria-label="Language / Idioma / Lingua"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="pt" aria-pressed="false">PT</button><button data-lang="it" aria-pressed="false">IT</button></div></footer>
+</main>
+<dialog id="projectDialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><button class="close-dialog" aria-label="Close" type="button">×</button><div class="dialog-meta" id="dialogMeta"></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div><button id="dialogPrint" type="button" hidden data-t="print">Print / save as PDF</button></div></dialog>
+<script src="script.js"></script><script src="edition2.js"></script><script src="edition3.js"></script><script src="writing-posts.js"></script><script src="edition4.js"></script>
+<script src="edition5.js"></script></body></html>

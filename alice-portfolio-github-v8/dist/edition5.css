@@ -1,0 +1,140 @@
+/* Edition V — ink, cut paper and film. Every chapter keeps its own palette. */
+:root{--ink:#231e21;--teal:#195b56;--lime:#d5dc66;--plum:#523b69;--ochre:#e4af49;--berry:#a33160;--rust:#c34b33;--celadon:#a7c9be}
+.opening-writing,.art-link,.art-link:hover,.gate-link,.small-link,.chapter-header h1,.chapter-header p,.project-info,.design-add button{box-shadow:none!important;text-shadow:none!important}
+.art-link{border:1.5px solid currentColor;transition:background .24s,color .24s!important}
+.art-link:hover,.art-link:focus-visible{scale:1}
+.art-link.nav-work{background:var(--lime);color:var(--ink);transform:rotate(-6deg) skewX(-6deg)}
+.art-link.nav-design{background:var(--plum);color:var(--ivory);transform:rotate(7deg) skewX(5deg)}
+.art-link.nav-person{background:var(--ink);color:var(--ivory);transform:rotate(7deg) skewX(-4deg)}
+.art-link.nav-inspo{background:var(--berry);color:var(--ivory);transform:rotate(-6deg) skewX(5deg)}
+.art-link.nav-work:hover,.art-link.nav-design:hover,.art-link.nav-person:hover,.art-link.nav-inspo:hover{background:var(--ivory);color:var(--ink)}
+.opening-writing:hover,.opening-writing:focus-visible{transform:rotate(-10deg);background:var(--yellow)}
+/* Static SVG transforms stay on the inner letters; animate only identity-based wrappers. */
+.hero-art .title-motion{transform-box:fill-box;transform-origin:center;transform:translate(0px,0px) rotate(0deg) scale(1,1);transition:transform .58s cubic-bezier(.22,.68,.44,1)}
+.poster:has(.work-link:focus-visible) .title-motion-a{transform:translate(6px,6px) rotate(-3deg) scale(1.025,.98)}
+.poster:has(.other-link:focus-visible) .title-motion-c{transform:translate(12px,-9px) rotate(3deg) scale(1.025,.98)}
+.poster:has(.person-link:focus-visible) .title-motion-b{transform:translate(5px,4px) rotate(4deg) scale(.98,1.04)}
+@media(hover:hover) and (pointer:fine){
+.poster:has(.work-link:hover) .title-motion-a{transform:translate(6px,6px) rotate(-3deg) scale(1.025,.98)}
+.poster:has(.other-link:hover) .title-motion-c{transform:translate(12px,-9px) rotate(3deg) scale(1.025,.98)}
+.poster:has(.person-link:hover) .title-motion-b{transform:translate(5px,4px) rotate(4deg) scale(.98,1.04)}
+}
+.composition-link:hover,.composition-link:focus-visible{text-decoration:underline;text-underline-offset:.16em}
+.poster .hero-print{opacity:.13;background-size:4px 4px}
+.poster .hero-photo{background-position:46% 48%}
+.index-collage-one{background:var(--teal)}
+.index-collage-two{background:var(--berry)}
+.chapter-collage-design .chapter-header,.chapter-collage-work .chapter-header,.chapter-collage-about .chapter-header,.chapter-collage-inspo .chapter-header{background:transparent!important}
+.chapter-header h1{transform:rotate(-4deg) skewX(-8deg)!important;letter-spacing:-.075em}
+.design-gallery>.project-spread .project-info{background:var(--celadon)!important;color:var(--ink)}
+.work-gallery>.project-spread:nth-child(2) .project-info{background:var(--lime)!important;color:var(--ink)}
+.work-gallery>.project-spread:nth-child(3),.work-gallery>.project-spread:nth-child(3) .project-info{background:var(--plum)!important;color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(1) .reference-copy{background:var(--lime)!important;color:var(--ink)}
+.reference-list .inspo-spread:nth-child(2) .reference-copy{background:var(--berry)!important;color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(3) .reference-copy{background:var(--teal)!important;color:var(--ivory)}
+.reference-list .inspo-spread:nth-child(4) .reference-copy{background:#e9b84f!important;color:var(--ink)}
+.reference-list .inspo-spread:nth-child(5) .reference-copy{background:#c8b9e0!important;color:var(--ink)}
+.reference-list .inspo-spread:nth-child(6) .reference-copy{background:var(--rust)!important;color:var(--ivory)}
+.reference-copy h2{transform:rotate(-3deg) skewX(-6deg);letter-spacing:-.065em}
+.reference-list .inspo-spread:nth-child(even) .reference-copy h2{transform:rotate(2deg) skewX(4deg)}
+/* Real reference pages — the originals aren't tinted, filtered, stretched or copied as pretend studies. */
+.inspo-page .reference-list .inspo-spread .actual-reference{height:auto;min-height:0;max-height:none;margin:0;display:flex;gap:clamp(15px,2vw,26px);align-items:center;justify-content:center;flex-direction:column;padding:clamp(17px,3vw,42px);overflow:visible;background:#211f23;color:var(--ivory)}
+.actual-reference .reference-print{display:flex;flex-direction:column;min-width:0;width:100%;max-width:770px;gap:11px}
+.actual-reference .reference-image{display:flex;justify-content:center;align-items:center}
+.actual-reference img{display:block;max-width:100%;width:auto;height:auto;max-height:480px;object-fit:contain}
+.actual-reference.ref-massin img,.actual-reference.ref-duarte img,.actual-reference.ref-cinema img{width:100%;max-width:800px;max-height:none}
+.actual-reference.ref-poetry img{max-height:370px}
+.actual-reference.ref-pintori img,.actual-reference.ref-grignani img{max-height:470px}
+.actual-reference figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;font:12px/1.35 Arial,sans-serif;padding-top:9px;border-top:1px solid #f0e7d277}
+.actual-reference figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-align:right}
+.actual-reference .reference-image:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+.inspo-page .reference-list .inspo-spread .ref-cinema{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.actual-reference.ref-cinema .reference-print{align-self:start}
+/* Print/photo composites. Colored fields and misregistered ink layers lie on top of the authentic photo. */
+.film-cell,.cut-frame{isolation:isolate;background:var(--ink);position:relative}
+.film-cell::after,.cut-frame::after,.writing-cover-cafe::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.film-cell:nth-child(2)::after,.cut-frame:nth-child(2)::after{background:linear-gradient(118deg,#bd783a 0 53%,#3b6d68 54% 100%);mix-blend-mode:color;opacity:.77}
+.film-cell:nth-child(4)::after,.cut-frame:nth-child(4)::after{background:linear-gradient(62deg,#562d70 0 51%,#c46e45 52% 100%);mix-blend-mode:color;opacity:.7}
+.film-cell:nth-child(3)::after{background:linear-gradient(113deg,transparent 0 60%,#d7c950 61% 100%);mix-blend-mode:multiply;opacity:.53}
+.film-cell:nth-child(2)::before,.cut-frame:nth-child(4)::before{content:"";position:absolute;inset:0;background:radial-gradient(#f0e7d2 1px,transparent 1.4px) 2px 1px/5px 5px;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.19}
+.film-cell span{z-index:3}
+.contact-cut{grid-template-columns:1.07fr .72fr 1.5fr .85fr;background:#1c2220}
+.cut-frame{overflow:hidden}
+.cut-frame:nth-child(2){clip-path:polygon(9% 0,100% 8%,89% 100%,0 91%)}
+.cut-frame:nth-child(3){clip-path:polygon(0 11%,100% 0,96% 94%,5% 100%)}
+.cut-frame:nth-child(4){clip-path:polygon(5% 0,93% 5%,100% 100%,0 93%)}
+.writing-gate{background:var(--berry)}
+.gate-paper{background-color:var(--lime)!important}
+.writing-cover .writing-cover-red{background:var(--berry)}
+.writing-cover .writing-cover-blue{background:var(--teal)}
+.writing-cover-cafe::before{background:linear-gradient(132deg,#d8b35b 0 48%,#397266 50% 100%);mix-blend-mode:color;opacity:.36;transform:translate(2px,-1px)}
+.writing-cover-cafe::after{z-index:2}
+.index-collage:after,.chapter-collage:after,.writing-cover:after,.writing-gate:after{opacity:.14}
+.motion-strip .film-cell .photo,.motion-strip .cut-frame{transform:translateX(0) scale(1);transition:transform .55s cubic-bezier(.18,.75,.25,1),filter .55s}
+@keyframes develop-frame{0%{transform:translateX(-6%) scale(1.06);filter:blur(3px) grayscale(1) contrast(1.32)}100%{transform:translateX(0) scale(1);filter:blur(0) grayscale(1) contrast(1.15)}}
+.motion-strip.is-exposed .film-cell .photo,.motion-strip.is-exposed .cut-frame{animation:develop-frame .72s cubic-bezier(.18,.75,.25,1) both}
+.motion-strip.is-exposed .film-cell:nth-child(2) .photo,.motion-strip.is-exposed .cut-frame:nth-child(2){animation-delay:.055s}
+.motion-strip.is-exposed .film-cell:nth-child(3) .photo,.motion-strip.is-exposed .cut-frame:nth-child(3){animation-delay:.11s}
+.motion-strip.is-exposed .film-cell:nth-child(4) .photo,.motion-strip.is-exposed .cut-frame:nth-child(4){animation-delay:.165s}
+.motion-strip.is-exposed .film-cell:nth-child(5) .photo{animation-delay:.22s}
+.motion-strip.is-exposed .film-cell .photo{filter:grayscale(1) contrast(1.15)}
+@media(hover:hover) and (pointer:fine){.film-cell:hover .photo{transform:scale(1.045) translateX(1%)!important}}
+/* Project case-study spreads are long-form pages, not dialogs. */
+.case-page{background:var(--ivory);color:var(--ink)}
+.case-cover{min-height:clamp(420px,62vw,700px);position:relative;display:grid;grid-template-columns:56% 44%;isolation:isolate;overflow:hidden;background:var(--teal);color:var(--ivory)}
+.case-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(#211f231c .7px,transparent .9px) 0 0/4px 4px;pointer-events:none;z-index:1}
+.case-cover .case-art{width:100%;height:100%;object-fit:cover;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);min-height:420px}
+.case-cover .case-title{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;position:relative;padding:9% 9% 9% 2%;z-index:2}
+.case-cover h1{font:italic 700 clamp(35px,5.2vw,90px)/.99 Georgia,serif;transform:rotate(-6deg) skewX(-4deg);letter-spacing:-.075em;max-width:100%;margin:0 0 22px;overflow-wrap:anywhere}
+.case-cover .case-title p{font:700 13px/1.35 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.case-cover .chapter-mast{position:absolute;top:0;left:0;right:0;z-index:5;background:none}
+.case-cover .mast-home,.case-cover .chapter-language{background:var(--ink);color:var(--ivory);padding:10px}
+.case-page[data-case-page="flo"] .case-cover{background:var(--plum)}
+.case-page[data-case-page="culture"] .case-cover{background:var(--berry)}
+.case-page[data-case-page="aws"] .case-cover{background:#443d68}
+.case-intro{display:grid;grid-template-columns:.75fr 1.25fr;gap:5%;padding:clamp(26px,6vw,84px);background:var(--lime);border-bottom:8px solid var(--ink)}
+.case-intro h2{font:italic 700 clamp(33px,4vw,58px)/1 Georgia,serif;letter-spacing:-.055em;transform:rotate(-5deg);margin:0;align-self:center}
+.case-intro p,.case-piece p{font:19px/1.65 Georgia,serif;margin:0 0 15px;max-width:65ch}
+.case-sections{display:grid;grid-template-columns:1fr 1fr}
+.case-piece{min-height:330px;position:relative;padding:clamp(28px,5vw,70px);background:#c6b7df;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-bottom:6px solid var(--ink)}
+.case-piece:nth-child(2n){background:var(--rust);color:var(--ivory)}
+.case-piece:nth-child(3n){background:var(--celadon);color:var(--ink)}
+.case-piece:nth-child(4n){background:var(--plum);color:var(--ivory)}
+.case-piece:nth-child(odd){border-right:6px solid var(--ink)}
+.case-piece h2{font:italic 700 clamp(28px,3.6vw,47px)/1.05 Georgia,serif;letter-spacing:-.055em;transform:rotate(-3deg);margin:0 0 19px;max-width:80%}
+.case-piece::before{content:"";position:absolute;right:-60px;top:-90px;width:235px;height:235px;border:22px solid currentColor;border-radius:50%;opacity:.12;pointer-events:none}
+.case-navigation{display:flex;gap:24px;justify-content:space-between;padding:25px 5%;background:var(--ivory)}
+@media(max-width:750px){
+ .inspo-page .reference-list .inspo-spread .actual-reference{height:auto;min-height:0;padding:17px}
+ .inspo-page .reference-list .inspo-spread .ref-cinema{grid-template-columns:1fr}
+ .actual-reference img{max-height:390px}
+ .case-cover{grid-template-columns:1fr;min-height:0}
+ .case-cover .case-art{height:300px;min-height:0;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+ .case-cover .case-title{padding:25px 6% 38px}
+ .case-cover h1{font-size:clamp(39px,8vw,64px)}
+ .case-intro,.case-sections{display:flex;flex-direction:column}
+ .case-intro h2{align-self:start;margin-bottom:16px}
+ .case-piece{min-height:230px;border-right:0!important}
+ .case-piece p,.case-intro p{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.hero-art .title-motion,.motion-strip .photo,.motion-strip .cut-frame{transition:none!important;animation:none!important;transform:none!important}.art-link{transition:none!important}}
+.case-diagram{display:grid;grid-template-columns:35% 65%;background:var(--ink);color:var(--ivory);padding:32px 5%;gap:20px;align-items:center}
+.case-diagram h2{font:italic 700 clamp(24px,3vw,40px)/1.1 Georgia,serif;transform:rotate(-4deg);margin:0}
+.case-diagram ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+.case-diagram li{min-height:115px;display:flex;align-items:end;padding:10px 8px;font:700 14px/1.25 Arial,sans-serif;background:var(--lime);color:var(--ink);clip-path:polygon(0 0,100% 8%,92% 100%,4% 95%);overflow-wrap:anywhere}
+.case-diagram li:nth-child(2){background:var(--rust);color:var(--ivory);transform:rotate(3deg)}
+.case-diagram li:nth-child(3){background:var(--celadon);transform:rotate(-3deg)}
+.case-diagram li:nth-child(4){background:#d09fbb;transform:rotate(2deg)}
+@media(max-width:750px){.case-diagram{display:block}.case-diagram h2{margin:0 0 20px}.case-diagram ol{grid-template-columns:1fr 1fr}.case-diagram li{min-height:95px}}
+.actual-reference .reference-print{margin:0}
+.case-cover .chapter-mast{border:none}
+.case-cover .chapter-language button[aria-pressed="true"]{background:var(--lime);color:var(--ink)}
+/* Editorial labels use cut paper rather than drop shadows. */
+.chapter-collage .chapter-header h1{font-stretch:condensed}
+.case-page[data-case-page="flo"] .case-title h1{transform:rotate(-7deg) skew(-11deg,2deg);font-family:Arial Black,Arial,sans-serif;font-weight:950;letter-spacing:-.09em}
+.case-page[data-case-page="culture"] .case-title h1{transform:rotate(4deg) skew(-9deg);font-style:italic}
+.case-page[data-case-page="aws"] .case-title h1{transform:rotate(-4deg) skewX(-8deg);font-family:Arial Black,Arial,sans-serif}
+.writing-gate .gate-type{transform:skewX(-2deg) scale(1.04)}
+/* Let animated images land at their exact resting filter, including cut-frame photographs. */
+.contact-cut .cut-frame{filter:grayscale(1) contrast(1.15)}
+@media(max-width:750px){.case-cover .case-title h1{overflow-wrap:normal;hyphens:auto}}

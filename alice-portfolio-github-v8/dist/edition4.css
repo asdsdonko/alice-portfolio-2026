@@ -1,0 +1,94 @@
+/* Fourth edition: letters as architecture; paper, ink, and cinematic cuts. */
+:root{--writing-paper:#eadfc5;--writing-ink:#24211d}
+.opening-writing{position:absolute;right:2.1%;top:43%;z-index:6;transform:rotate(-10deg);background:var(--ivory);color:var(--black);font:bold 14px/1 Georgia,serif;padding:10px 13px;box-shadow:3px 3px 0 var(--red);text-transform:lowercase;transition:transform .2s}
+.opening-writing:hover,.opening-writing:focus-visible{transform:rotate(1deg);background:var(--yellow)}
+/* Subtle ink over paper, leaving the opening composition untouched. */
+.index-collage:after,.chapter-collage:after,.writing-cover:after,.writing-gate:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.42'/%3E%3C/svg%3E");opacity:.15;mix-blend-mode:multiply}
+.art-link{border:0;box-shadow:4px 4px 0 currentColor;font-family:Georgia,serif;font-style:italic;text-transform:none;font-size:clamp(20px,2.6vw,41px);letter-spacing:-.065em;line-height:.98;padding:14px 22px}
+.art-link .link-symbol{font-style:normal;font-size:1.2em;line-height:.8}
+.nav-inspo{font-size:clamp(17px,2.1vw,30px)}
+.nav-person{box-shadow:4px 4px 0 var(--yellow)}
+.nav-design{box-shadow:4px 4px 0 var(--yellow)}
+.nav-inspo{box-shadow:4px 4px 0 var(--black)}
+.nav-work{box-shadow:4px 4px 0 var(--black)}
+.art-link:hover{box-shadow:7px 7px 0 var(--black)}
+/* An editorial doorway to the literary chapter. */
+.writing-gate{position:relative;isolation:isolate;background:var(--red);height:clamp(310px,34vw,520px);overflow:hidden;border-top:7px solid var(--black)}
+.gate-paper{position:absolute;inset:0;background:var(--ivory);clip-path:polygon(73% 0,100% 0,100% 100%,49% 100%)}
+.gate-book{position:absolute;top:5%;left:55%;height:90%;width:28%;background:#222 url('assets/frame-3.jpg') center/cover;filter:grayscale(1) contrast(1.3);transform:rotate(-12deg);clip-path:polygon(6% 3%,96% 0,100% 88%,15% 100%)}
+.gate-mask{position:absolute;inset:0;background:var(--blue);clip-path:polygon(0 76%,45% 48%,58% 100%,0 100%)}
+.gate-type{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden;pointer-events:none}
+.gate-link{position:absolute;z-index:4;right:4%;bottom:10%;display:flex;align-items:center;gap:28px;background:var(--black);color:var(--ivory);padding:13px 24px;font:bold italic clamp(24px,4vw,51px)/1 Georgia,serif;letter-spacing:-.06em;transform:rotate(-7deg);box-shadow:5px 5px 0 var(--red);transition:transform .25s}
+.gate-link:hover{transform:rotate(0deg);background:var(--blue)}
+.gate-link-mark{font-style:normal;font-size:1em;color:var(--yellow)}
+/* The cover is a different composition — book and café as counterpoints, not a hero with a heading laid on top. */
+.writing-cover{isolation:isolate;position:relative;min-height:490px;height:clamp(470px,67vw,790px);max-height:85svh;overflow:hidden;background:var(--writing-paper);color:var(--black)}
+.writing-cover-red,.writing-cover-blue,.writing-cover-black{position:absolute;inset:0}
+.writing-cover-red{background:var(--red);clip-path:polygon(0 0,35% 0,48% 75%,0 88%)}
+.writing-cover-blue{background:var(--blue);clip-path:polygon(77% 0,100% 0,100% 100%,51% 100%,72% 55%)}
+.writing-cover-black{background:var(--black);clip-path:polygon(0 68%,58% 46%,70% 100%,0 100%)}
+.writing-cover-book{position:absolute;background:#181715 url('assets/frame-3.jpg') center/cover;left:38%;top:8%;width:30%;height:42%;transform:rotate(-13deg);clip-path:polygon(0 0,100% 4%,96% 100%,7% 88%);filter:grayscale(1) contrast(1.3)}
+.writing-cover-cafe{position:absolute;left:48%;top:28%;width:47%;height:59%;background:#181715 url('assets/original-cafe.svg') 56% center/cover;filter:none;clip-path:polygon(12% 0,100% 9%,91% 100%,0 88%);transform:rotate(7deg)}
+.writing-cover-cafe:after{content:"";position:absolute;inset:0;background:radial-gradient(#24211d .65px,transparent .9px) 0 0/4px 4px;opacity:.18;mix-blend-mode:multiply}
+.writing-cover-type{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:hidden}
+.writing-cover .chapter-mast{position:absolute;z-index:5;inset:0 0 auto;background:transparent;border:0;display:flex;justify-content:space-between;padding:22px 3.5%;pointer-events:none}
+.writing-cover .chapter-mast>*{pointer-events:auto}
+.writing-cover .mast-home{font-size:13px;background:var(--black);color:var(--ivory);border:1px solid var(--ivory);padding:9px 12px;transform:rotate(-5deg)}
+.writing-cover .chapter-language{background:var(--black);padding:3px;transform:rotate(4deg)}
+.writing-cover .chapter-language button{border:0;color:var(--ivory)}.writing-cover .chapter-language button[aria-pressed=true]{background:var(--yellow);color:var(--black)}
+.writing-cover-caption{position:absolute;bottom:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:var(--black);color:var(--ivory);padding:16px 4%;border-top:1px solid var(--ivory)}
+.writing-cover-caption h1{font:italic bold clamp(20px,2.6vw,34px)/1.1 Georgia,serif;transform:rotate(-4deg);margin:0}
+.writing-cover-caption p{font:italic 17px/1.35 Georgia,serif;margin:0;text-align:right}
+.writing-archive{background:var(--writing-paper);color:var(--black)}
+.archive-rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--red);color:var(--ivory);padding:18px 4%;border-block:6px solid var(--black)}
+.archive-rail>span{font:italic bold 24px/1 Georgia,serif;transform:rotate(-5deg)}
+.archive-filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.archive-filters button{color:var(--ivory);border:0;padding:9px 13px;background:transparent;font-size:14px;font-weight:700;border-bottom:2px solid transparent}.archive-filters button:hover{border-color:var(--yellow)}.archive-filters button[aria-pressed=true]{color:var(--black);background:var(--yellow)}
+.archive-contents{padding:0 5%;background:var(--writing-paper);min-height:160px}
+.writing-empty{min-height:210px;display:flex;align-items:center;gap:25px;justify-content:center;flex-wrap:wrap;overflow:hidden;padding:25px}
+.empty-glyph{font:italic bold 110px/.8 Georgia,serif;transform:rotate(-17deg);color:var(--red)}
+.writing-empty p{font:italic 19px/1.4 Georgia,serif}
+.writing-workbench{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;background:var(--blue);color:var(--ivory);padding:27px 5%;border-top:6px solid var(--black)}
+.writing-workbench h2{font:italic bold 28px/1.1 Georgia,serif;transform:rotate(-2deg);transform-origin:left;margin:0 0 12px}
+.writing-workbench p{font:16px/1.45 Georgia,serif;margin:0;max-width:580px}
+.writing-action{padding:13px 16px;background:var(--yellow);color:var(--black);border:2px solid var(--black);font-size:14px;font-weight:bold;line-height:1.2;transition:background .2s}
+.writing-action:hover{background:var(--ivory)}
+.writing-entry{padding:30px 0;display:grid;grid-template-columns:24% 1fr auto;gap:24px;align-items:center;border-bottom:1px solid var(--black)}
+.writing-entry:last-child{border:0}
+.writing-entry:nth-child(even) .entry-title{font-style:italic;transform:rotate(-1deg)}
+.entry-meta{display:block;font:13px/1.45 Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.entry-title{display:block;font:bold clamp(22px,3vw,38px)/1.06 Georgia,serif;letter-spacing:-.05em;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+.entry-title:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.entry-excerpt{font:16px/1.45 Georgia,serif;margin:10px 0 0;max-width:56ch;overflow-wrap:anywhere}
+.entry-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:end}
+.entry-actions button{font:700 13px/1.3 Arial,sans-serif;background:transparent;border:0;color:inherit;text-decoration:underline;padding:5px 0}
+.draft-writing{padding:0 5%;background:var(--yellow)}
+.writing-dialog,.writing-reader{border:0;padding:0;max-height:92vh;width:min(760px,94vw);max-width:94vw;background:var(--ivory);color:var(--black)}
+.writing-dialog::backdrop,.writing-reader::backdrop{background:rgba(15,13,11,.77)}
+.writing-dialog .dialog-inner,.reader-paper{padding:36px;position:relative;overflow:auto;max-height:87vh}
+.writing-dialog h2,.reader-paper h2{font:bold italic clamp(25px,4vw,45px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:0 30px 24px 0;overflow-wrap:anywhere}
+.writing-dialog label{display:grid;gap:8px;font:bold 14px/1.3 Arial,sans-serif;margin:15px 0}
+.writing-dialog input,.writing-dialog select,.writing-dialog textarea{font:17px/1.4 Georgia,serif;background:#fff9e9;color:#24211d;padding:11px;border:1px solid #24211d;border-radius:0;width:100%;resize:vertical}
+.writing-dialog textarea{min-height:170px}
+.writing-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.reader-meta{font:13px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.07em;margin:18px 0}
+.reader-body{font:19px/1.72 Georgia,serif;max-width:62ch;overflow-wrap:anywhere}
+.reader-body p{white-space:pre-wrap;margin:0 0 1.2em}
+.reader-body p:first-child:first-letter{float:left;font:bold 54px/.9 Georgia,serif;color:var(--red);margin:4px 8px 0 0}
+.writing-reader .writing-action{margin-top:10px}
+@media(max-width:760px){
+ .opening-writing{right:2%;top:44%;padding:7px 8px;font-size:11px;box-shadow:2px 2px 0 var(--red)}
+ .art-link{font-size:clamp(15px,4.3vw,23px);letter-spacing:-.055em;padding:9px 13px}.nav-inspo{font-size:clamp(14px,3.9vw,20px)}
+ .writing-gate{height:300px}.gate-type{width:140%;left:-26%}.gate-book{left:52%;width:42%;height:74%;top:13%}.gate-link{font-size:30px;right:5%;bottom:8%;padding:10px 14px}
+ .writing-cover{min-height:420px;height:67svh;max-height:590px}.writing-cover-type{width:150%;left:-24%}.writing-cover-cafe{top:31%;left:38%;width:60%;height:54%;background-position:63% center}.writing-cover-book{left:21%;width:42%;top:11%;height:35%}
+ .writing-cover-caption{gap:12px}.writing-cover-caption p{font-size:15px;max-width:70%}
+ .writing-cover .chapter-mast{padding:17px 4%}.writing-cover .mast-home{font-size:11px}
+ .writing-workbench{grid-template-columns:1fr}.writing-action{justify-self:start}
+ .writing-entry{grid-template-columns:1fr;gap:12px;padding:24px 0}.entry-actions{justify-content:start}
+ .writing-dialog .dialog-inner,.reader-paper{padding:25px 20px}
+ .archive-filters button{padding:8px 9px}
+ .writing-empty{min-height:180px}
+}
+@media(prefers-reduced-motion:reduce){.opening-writing,.gate-link,.art-link{transition:none}}
+
+.writing-empty[hidden]{display:none!important}
