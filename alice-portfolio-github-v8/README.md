@@ -181,21 +181,15 @@ If GitHub's browser upload refuses directories, use GitHub Desktop (clone the ex
 - `dist/assets/adlibs/`: eight original PNGs. The gallery uses their real dimensions, no image filters or resampling; the cover and listing reuse portions of the imagery as collage. For future asset replacements update each image's width and height and the expected hash in `scripts/test-adlibs.mjs` (run `shasum -a 256 filename.png` on macOS).
 - `dist/index.html` and `dist/script.js`: new tagline. `dist/edition8.css` and `dist/mobile.css`: final appended montage adjustments. `dist/assets/index-person.svg`: the About-side paper fill only, restored to yellow; its embedded desert photograph is untouched.
 
-### Add the commercial later
+### Add the commercial (updated)
+The latest GitHub snapshot does not contain the original video. The player now detects it automatically; no HTML changes are needed.
 
-1. Place your MP4 in `dist/assets/adlibs/commercial.mp4`.
-2. Open `dist/project-adlibs.html` and find `<div class="ad-video-slot" id="adVideo">`. Replace its placeholder paragraph and comment with:
-   ```html
-   <video controls preload="metadata">
-     <source src="assets/adlibs/commercial.mp4" type="video/mp4">
-     Your browser does not support video.
-   </video>
-   ```
-3. If you have captions, add a WebVTT file and a `<track>` inside the video element. Confirm the video loads and plays on your local preview. Keep it reasonably compressed; for a large video use a hosted embed instead of committing it.
-4. Commit both the new HTML and MP4 (or embed) to your review branch. The commercial section is already styled for 16:9 video and does not autoplay.
+1. Export the original as an MP4 (H.264 video and AAC audio for browser compatibility).
+2. Name it `commercial.mp4` and put it in `dist/assets/adlibs/`.
+3. Commit that single file to GitHub. Verify the Vercel preview plays with sound, supports seeking, and fits the phone screen. Avoid autoplay.
+4. If using GitHub's browser uploader, its per-file limit is 25 MiB; GitHub Desktop can handle larger files up to GitHub's normal 100 MiB limit. For bigger video, compress or use your own authorized video hosting and adjust the path in commercial-video.js.
 
-No actual commercial video has been supplied yet; the page has a noninteractive placeholder instead.
-
+Until the file is available, the translated placeholder stays visible. No fabricated or substitute commercial is included.
 
 ## Artwork collection (2022–2026)
 
@@ -208,3 +202,23 @@ The Design listing now links to `dist/project-artwork.html` rather than the FloT
 - To add art, add a full-size image plus a lightweight matching preview, duplicate a figure in the HTML, specify image width and height, update caption translations if needed, and add a matching entry to the artwork test. Run `npm run build` then preview on both desktop and phone.
 
 The new collection was built from the previous delivered AdLibs ZIP, not a fresh live GitHub checkout. If there have been independent changes in GitHub, merge these files rather than overwriting them. The build checks all twelve image links, dimensions, translations, scripts, and absence of public editors. The optional responsive browser test also covers the image viewer on the new page.
+
+
+## Refinements edition — January 1, 2027
+Source: latest GitHub main snapshot d877c6e5617e73b670c72268fb7efab9b8fcc82e. No live changes were made. Unzip the outer folder `alice-portfolio-eucalyptus-edition`; its inner `alice-portfolio-github-v8` matches the existing repository folder. Do not nest it inside another v8 folder.
+
+- A losslessly rotated copy of the merchandise artwork is displayed in landscape; the original still exists.
+- The lake painting is centered on an eight-column desktop spread (roughly 57–58% viewport), six columns on mobile. Full-size expansion remains intact.
+- Native commercial video player detects `dist/assets/adlibs/commercial.mp4`; local preview server supports HTTP byte ranges for seeking.
+- Build now tests layout ratios and simulated video availability and load failures; responsive browser suite includes merchandise orientation, lake sizing and expansion, and commercial playback if a file exists.
+- Real-browser test attempted here but Chromium's executable is absent. Static tests are not a substitute for visual review. To run on your Mac: `npm install --no-save playwright`, `npx playwright install chromium`, then `npm run test:responsive`.
+
+For a small update rather than re-uploading everything, copy the changed files listed in the ZIP's outer UPDATE-INSTRUCTIONS.txt into the identically named paths in your existing checkout. Keep your other files.
+
+
+## Eucalyptus edition
+- Homepage mustard-yellow About Me plate and all other homepage assets are unchanged.
+- Standalone About page has a scoped `dist/about.css` stylesheet (loaded after mobile.css). Its existing cover SVG has new vector ink colors; its embedded photographs, filters, crop coordinates and layout remain identical.
+- Fishbowl process photos now come first in chronological order, with the complete painting presented as a separate reveal afterward. The artwork cover uses a progress photograph instead of revealing the final state early.
+- To adjust About colors, edit the five `--about-*` color variables in about.css; the vector cover has its own fill and stroke colors in assets/cover-about.svg.
+- The build verifies the new palette, unchanged yellow homepage, and fishbowl reading/layout order. Full visual tests still require a working browser.

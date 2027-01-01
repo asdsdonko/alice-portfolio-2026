@@ -8,7 +8,7 @@ const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,P
 let browser;
 try{
   for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
-  browser=await chromium.launch();
+  browser=await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
   const pages=(await readdir('dist')).filter(x=>x.endsWith('.html'));
   const warnings=[];
   await mkdir('responsive-previews',{recursive:true});
@@ -59,6 +59,13 @@ try{
       if(name==='project-adlibs.html'){
         const figures=page.locator('.ad-zoom');
         if(await figures.count()!==8)warnings.push(width+' AdLibs figure count');
+        const merch=await page.locator('.ad-merch-art img').evaluate(async image=>{await image.decode();return {w:image.naturalWidth,h:image.naturalHeight,ratio:image.getBoundingClientRect().width/image.getBoundingClientRect().height}});
+        if(merch.w!==1034||merch.h!==780||merch.ratio<1.2)warnings.push(width+' merchandise is not landscape');
+        const player=page.locator('#adCommercialVideo');
+        if((await fetch(base+'/assets/adlibs/commercial.mp4',{method:'HEAD'})).ok){
+          await player.waitFor({state:'visible',timeout:10000});
+          if(!await player.evaluate(async v=>{v.muted=true;await v.play();await new Promise(r=>setTimeout(r,300));const ok=v.currentTime>0;v.pause();return ok}))warnings.push(width+' commercial playback failed');
+        }else if(await player.isVisible()||!await page.locator('#adVideoPending').isVisible())warnings.push(width+' commercial fallback failed');
         for(const figure of await figures.all()){
           await figure.scrollIntoViewIfNeeded();
           if(!await figure.locator('img').evaluate(async image=>{try{await image.decode();return image.naturalWidth>0}catch{return false}}))warnings.push(width+' AdLibs image failed');
@@ -73,7 +80,20 @@ try{
         }
         await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       }
+      if(name==='project-artwork.html'){
+        const correctOrder=await page.locator('.art-fish').evaluate(s=>s.querySelector('.art-sequence').getBoundingClientRect().bottom<s.querySelector('.art-fish-final').getBoundingClientRect().top+20);
+        if(!correctOrder)warnings.push(width+' fishbowl process order failed');
+        const lake=page.locator('.art-lake-final img');
+        await lake.scrollIntoViewIfNeeded();
+        const ratio=await lake.evaluate(async i=>{await i.decode();return i.clientWidth/innerWidth});
+        if(mobile?ratio<.55||ratio>.85:ratio<.50||ratio>.65)warnings.push(width+' lake width ratio '+ratio);
+        await page.locator('.art-lake-final .ad-zoom').click();
+        if(!await page.locator('#adLightbox').isVisible())warnings.push(width+' artwork expansion failed');
+        await page.locator('#adClose').click();
+      }
       if(name==='about.html'){
+        const green=await page.locator('.chapter-collage-about').evaluate(e=>getComputedStyle(e).backgroundColor);
+        if(green!=='rgb(54, 83, 71)')warnings.push(width+' about palette failed: '+green);
         for(const language of ['pt','it','en']){
           await page.locator('[data-lang="'+language+'"]').first().click();
           if(await page.locator('html').getAttribute('lang')!==language)warnings.push(width+' about language failed');

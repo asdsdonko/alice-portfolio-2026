@@ -15,7 +15,7 @@ const hashes={
  'orange-chocolate-02.png':'4d5cc21fed5f75daf1aaba24543eb171af337a29fb9efeeb94b5508767a59a4d',
  'shirt-mockup.png':'21d1453ece07d05b199dbb78dfcfd7c759c00362a72aeb9e5b4522869b9e159c',
  'mug-mockup.png':'4585efb434d5e9fdb8eb8c284189266830bbfb3d646f999658fdf06a009651b9',
- 'merchandise-artwork.png':'df70e4564ebf4e0c9546304a9e84fc33d1cbae6a68b519b2ca96503098936bfa'
+ 'merchandise-artwork-landscape.png':'01f8769b8042dda1f1ed882a56027c12a3acd28544b7cc8c33a3e8b27f854974'
 };
 for(const [,href,src,w,h] of items){
  assert.equal(href,src);
@@ -23,6 +23,8 @@ for(const [,href,src,w,h] of items){
  assert.equal(bytes.readUInt32BE(16),+w);assert.equal(bytes.readUInt32BE(20),+h);
  assert.equal(createHash('sha256').update(bytes).digest('hex'),hashes[src.split('/').at(-1)]);
 }
+assert.equal(createHash("sha256").update(readFileSync("dist/assets/adlibs/merchandise-artwork.png")).digest("hex"),"df70e4564ebf4e0c9546304a9e84fc33d1cbae6a68b519b2ca96503098936bfa");
+assert.match(html,/id="adCommercialVideo" controls playsinline preload="metadata" hidden/);
 const handlers={},linkHandlers={};let opened=false,focused=false,prevented=false;
 const large={removeAttribute(name){delete this[name]}},caption={},original={},close={focus(){},addEventListener(name,fn){handlers['close-'+name]=fn}};
 const dialog={showModal(){opened=true},close(){opened=false;handlers.close()},addEventListener(name,fn){handlers[name]=fn}};
@@ -40,4 +42,4 @@ handlers['close-click']();assert.ok(!opened&&focused);assert.equal(large.src,und
 assert.match(read('index.html'),/What I do and what I like\./);
 assert.match(read('script.js'),/O que faço e do que gosto\./);
 assert.match(read('script.js'),/Quello che faccio e quello che mi piace\./);
-console.log('AdLibs: 8 original image hashes/dimensions, all new translation keys, award text, homepage tagline and lightbox fixture verified.');
+console.log('AdLibs: 8 displayed image hashes/dimensions and untouched original merchandise, all new translation keys, award text, homepage tagline and lightbox fixture verified.');

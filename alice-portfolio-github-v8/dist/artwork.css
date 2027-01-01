@@ -42,8 +42,10 @@
 .art-tulips::before{content:"";position:absolute;inset:-5% -8%;z-index:-1;background:#e0d6a4;clip-path:polygon(0 5%,100% 0,100% 74%,0 100%)}
 .art-tulips .art-copy{grid-column:2/6;grid-row:1}
 .art-tulips .art-figure{grid-column:7/12;grid-row:1;transform:rotate(-3deg)}
-.art-fish .art-copy{grid-column:1/5;grid-row:1;align-self:start;padding-top:17%}
-.art-fish .art-fish-final{grid-column:6/12;grid-row:1;transform:rotate(2deg)}
+.art-fish .art-copy{grid-column:2/10;grid-row:1;align-self:start;padding-top:0}
+.art-fish .art-fish-final{grid-column:4/10;grid-row:3;transform:rotate(2deg);width:100%;justify-self:center}
+.art-fish .art-sequence{grid-column:1/13;grid-row:2}
+.art-fish .art-frames .art-figure:nth-child(even){margin-top:7%}
 .art-sequence{grid-column:1/13;min-width:0;position:relative;margin-top:2%}
 .art-sequence h3{font:700 15px/1.3 var(--display-geo);margin:0 0 16px;text-transform:uppercase;letter-spacing:.08em}
 .art-frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2vw,28px);align-items:start;padding:24px 14px 16px;background:var(--art-moss);color:var(--art-paper);position:relative}
@@ -53,7 +55,7 @@
 .art-road .art-copy{grid-column:9/13;grid-row:1}
 .art-road::before{content:"";position:absolute;inset:-4% -7%;background:#b2c2ac;z-index:-1;clip-path:polygon(0 0,68% 11%,100% 93%,0 100%)}
 .art-lake .art-copy{grid-column:1/6;grid-row:1}
-.art-lake .art-lake-final{grid-column:1/13;grid-row:2;transform:rotate(-1deg)}
+.art-lake .art-lake-final{grid-column:3/11;grid-row:2;transform:rotate(-1deg);width:100%;justify-self:center}
 .art-lake .art-sequence{grid-row:3;grid-column:3/13}
 .art-lake .art-frames{grid-template-columns:repeat(2,minmax(0,1fr));background:var(--art-violet)}
 .art-lake::before{content:"";position:absolute;inset:0 -8% -5%;background:#d6b6a4;clip-path:polygon(70% 0,100% 0,100% 100%,0 90%,0 48%);z-index:-1}
@@ -85,12 +87,13 @@
  .art-early .art-sketch-copy{grid-row:3!important;padding:12px 0 0 12%!important}
  .art-early .art-sketch{grid-column:2/9;grid-row:4;transform:rotate(2deg)}
  .art-tulips .art-figure{grid-column:2/9;grid-row:2;transform:rotate(-2.5deg)}
- .art-fish .art-fish-final{grid-column:1/9;grid-row:2;transform:rotate(1.5deg)}
+ .art-fish .art-fish-final{grid-column:2/8;grid-row:3;transform:rotate(1.5deg)}
+ .art-fish .art-sequence{grid-column:1/9;grid-row:2}
  .art-sequence{grid-column:1/9;grid-row:3;margin-top:8px}
  .art-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px 9px 10px}
  .art-road .art-copy{grid-row:1!important}
  .art-road .art-figure{grid-column:2/9;grid-row:2;transform:rotate(-2deg)}
- .art-lake .art-lake-final{grid-column:1/9;grid-row:2;transform:rotate(-1.5deg)}
+ .art-lake .art-lake-final{grid-column:2/8;grid-row:2;transform:rotate(-1.5deg)}
  .art-lake .art-sequence{grid-column:1/9;grid-row:3}
  .art-lake .art-frames{grid-template-columns:1fr;gap:14px}
  .art-lake .art-frames .art-figure:nth-child(1){margin-right:7%}

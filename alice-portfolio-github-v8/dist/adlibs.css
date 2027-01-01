@@ -57,16 +57,18 @@
 .ad-orange-two{grid-column:9/13;grid-row:1;transform:rotate(4deg);margin-top:25%}
 .ad-merch{margin-top:clamp(25px,5vw,70px)}
 .ad-merch-copy{grid-column:1/5;grid-row:1}
-.ad-merch-art{grid-column:5/9;grid-row:1/3;transform:rotate(-4deg);align-self:start}
-.ad-shirt{grid-column:9/13;grid-row:1;transform:rotate(3deg);margin-top:10%}
-.ad-mug{grid-column:2/7;grid-row:2;transform:rotate(-3deg);margin-top:-5%;z-index:2}
+.ad-merch-art{grid-column:5/13;grid-row:1;transform:rotate(-2deg);align-self:start}
+.ad-shirt{grid-column:5/9;grid-row:2;transform:rotate(3deg);margin-top:0}
+.ad-mug{grid-column:9/13;grid-row:2;transform:rotate(-3deg);margin-top:5%;z-index:2}
 .ad-commercial{margin-top:clamp(50px,8vw,120px);align-items:center}
 .ad-commercial-copy{grid-column:1/5}
 .ad-video-slot{grid-column:6/13;aspect-ratio:16/9;background:#38241d;color:var(--ad-paper);display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;position:relative}
 .ad-video-slot::before,.ad-video-slot::after{content:"";position:absolute;left:3%;right:3%;height:9px;background:repeating-linear-gradient(90deg,transparent 0 10px,#d6ba91 10px 22px,transparent 22px 32px);pointer-events:none}
 .ad-video-slot::before{top:8px}.ad-video-slot::after{bottom:8px}
 .ad-video-slot p{margin:14px;font:italic 18px Georgia,serif}
-.ad-video-slot video{width:100%;height:auto;max-height:75vh;display:block;z-index:1}
+.ad-video-slot video{width:100%;height:auto;max-height:75vh;display:block;z-index:1;background:#38241d}
+.ad-video-slot [hidden]{display:none!important}
+.ad-video-slot.has-video{aspect-ratio:auto;min-height:0}
 .ad-navigation{background:var(--ad-paper);color:var(--ad-ink);padding:10px 5% 35px}
 .adlibs-page .edition-footer{border-top:0;background:var(--ad-wine);color:var(--ad-paper)}
 .ad-lightbox{max-width:min(96vw,1200px);width:max-content;max-height:94vh;padding:0;border:0;background:var(--ad-paper);color:var(--ad-ink);overflow:auto}
@@ -114,7 +116,7 @@
  .ad-photography::before{clip-path:polygon(0 17%,100% 0,100% 88%,0 100%);inset:-3% -6% -2%}
  .ad-merch{margin-top:28px}
  .ad-merch-copy{grid-column:1/9;grid-row:1}
- .ad-merch-art{grid-column:1/6;grid-row:2;transform:rotate(-3deg)}
+ .ad-merch-art{grid-column:1/9;grid-row:2;transform:rotate(-2deg)}
  .ad-shirt{grid-column:4/9;grid-row:3;transform:rotate(3deg);margin-top:-22%;z-index:2}
  .ad-mug{grid-column:1/6;grid-row:4;transform:rotate(-3deg);margin-top:-15%;z-index:3}
  .ad-commercial{margin-top:40px}
@@ -127,6 +129,6 @@
 @media(max-width:760px){
  .ad-orange-two,.ad-shirt,.ad-mug{margin-top:0}
 }
-@media(min-width:761px){.ad-mug{grid-column:1/5;margin-top:0}}
+
 
 .ad-lightbox{box-shadow:none}
