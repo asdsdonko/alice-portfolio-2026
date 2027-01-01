@@ -7,10 +7,21 @@ const files=(await readdir(new URL('../dist/',import.meta.url))).filter(x=>x.end
 const forbidden=/\bid="(?:draftGallery|designDialog|designForm|openDesignForm|draftWriting|writingEditor|writingForm|newWriting)"|class="(?:design-add|writing-workbench)"/;
 for(const file of files){
   const html=await read(file);
-  assert.match(html, /edition7\.css">\s*<link rel="stylesheet" href="mobile\.css">/);
+  assert.match(html, /edition7\.css">\s*<link rel="stylesheet" href="edition8\.css">\s*<link rel="stylesheet" href="mobile\.css">/);
   assert.doesNotMatch(html,forbidden);
 }
+const opener=await read('index.html');
+assert.doesNotMatch(opener, /class="(?:link-mark|link-symbol|gate-link-mark)"|✳/);
+for (const name of ['work','about','design','writing','inspiration']) assert.match(opener,new RegExp('href="'+name+'\\.html"'));
 const mobile=await read('mobile.css');
+const montage=await read('edition8.css');
+for(const [,url] of montage.matchAll(/url\(['"]?(assets\/[^'")]+)['"]?\)/g)){
+  await access(new URL('../dist/'+url,import.meta.url));
+}
+assert.match(montage,/\.front-page \.contact-cut\{[^}]*margin-top:[^}]*clip-path:/);
+assert.match(montage,/\.front-page \.writing-gate\{[^}]*border-top:0[^}]*clip-path:/);
+assert.match(mobile,/--opening-art/);
+assert.match(mobile,/--label-transform/);
 assert.match(mobile, /@media screen and \(max-width:760px\)/);
 assert.match(mobile, /max-width:380px/);
 for(const selector of ['.front-page','.work-gallery','.design-gallery','.about-bio','.writing-cover','.inspo-page','.case-cover']){

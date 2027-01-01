@@ -1,6 +1,6 @@
 # Alice Dos Santos — Um Filme em Construção
 
-Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This update is based on the actual GitHub main snapshot `837246037257fa4eb9c09e2046c5af584878e556` (Update personal interests modal content). Personal wording, existing images, original desktop stylesheet files and case studies are preserved.
+Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **Continuous Edition** is based on the actual GitHub main snapshot `d2febec3286f2641d9fd669cc27ebb1d3b70c613`. All 40 original asset files, the original seven stylesheets, JavaScript content, case studies, translations and published data are preserved. Changes are additive, apart from the decorative navigation suffix removal and updates to the editable mobile stylesheet.
 
 ## Update the existing GitHub repository safely
 
@@ -16,11 +16,11 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
 4. From inside the project folder, run `npm run build` and `npm run dev` (Node 20+). Open http://localhost:3000.
 5. Use a review branch or a GitHub pull request if you'd like a Vercel preview before publishing:
    ```sh
-   git switch -c pocket-edition
+   git switch -c continuous-edition
    git add .
    git diff --cached --stat
-   git commit -m "Remove public drafts and add pocket edition"
-   git push -u origin pocket-edition
+   git commit -m "Evolve typography and cinematic section transitions"
+   git push -u origin continuous-edition
    ```
    Open a pull request to main, inspect the preview, and merge only when satisfied. You can instead commit to main directly if you want immediate production deployment.
 6. On Vercel: Framework Other; Root Directory `alice-portfolio-github-v8`; Build Command `npm run build`; Output Directory `dist`; Production Branch `main`. No environment variables. After the merge, check Deployments for the latest commit and Ready status. Don't redeploy an older snapshot. Hard refresh if your browser retains the old site.
@@ -43,7 +43,9 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
 | dist/writing-posts.js | Published writing data |
 | dist/inspiration.html | Source references, captions, visual montage |
 | dist/edition2.js, dist/edition3.js, dist/edition4.js | Translations, page behavior |
-| dist/style.css, dist/edition2.css through edition7.css | Original desktop and earlier styles |
+| dist/style.css, dist/edition2.css through edition7.css | Original desktop and earlier styles
+| dist/edition8.css | Continuous edition typography and cut-paper seams; all screens |
+| dist/assets/fonts/ | Self-hosted open-license typefaces (with OFL license files) | |
 | dist/mobile.css | Pocket edition, loaded last; all rules restricted to small screens |
 | dist/assets/mobile-opening.svg | Mobile-specific opening title composition |
 | dist/assets/ | Photos, SVG collages, project graphics |
@@ -72,7 +74,7 @@ window.alicePublishedWriting = [
 ];
 ```
 
-Separate objects with commas. Use unique IDs. Readers can filter and open finished writing; there is no public draft editor. The archive in the downloaded commit was empty. The update leaves the actual published data file unchanged.
+Separate objects with commas. Use unique IDs. Readers can filter and open finished writing; there is no public draft editor. The published archive in the downloaded commit was empty. The update leaves the actual published data file unchanged.
 
 **Existing local drafts:** no storage is cleared by this update. If you made drafts in the previous live site, export them before upgrading, or, on that same website/domain, use browser DevTools Console to read `localStorage.getItem("alice-writing-drafts-v1")` and `localStorage.getItem("alice-design-drafts")`. Save those results privately and move reviewed material into source files. Do not upload private drafts to GitHub. The new public pages never read or display either draft collection. Because the repository is public, anything committed (including earlier commits) may be publicly readable.
 
@@ -100,7 +102,7 @@ Separate objects with commas. Use unique IDs. Readers can filter and open finish
 
 ### Change a photograph without AI retouching
 
-Upload a JPG/PNG/WebP to dist/assets. For regular HTML images, change the src. For CSS backgrounds, add overrides at the bottom of edition7.css (all screen sizes), or inside the appropriate max-width media query in mobile.css (phone only). Example:
+Upload a JPG/PNG/WebP to dist/assets. For regular HTML images, change the src. For CSS backgrounds, add overrides at the bottom of edition8.css (all screen sizes), or inside the appropriate max-width media query in mobile.css (phone only). Example:
 
 ```css
 .poster .hero-photo {
@@ -125,7 +127,7 @@ SVG collages (especially index-person.svg desert composition and cover-about.svg
 
 ## Pocket edition: edit mobile separately
 
-mobile.css loads after edition7.css on all ten pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. Desktop CSS is untouched. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into an irregular cut-paper index. Edit that SVG if you want a different type composition on phones.
+mobile.css loads after edition8.css on all ten pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. The earlier desktop sheets remain unchanged; edition8.css supplies the new cross-screen display typography and montage seams. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into five independently angled cut-paper entrances with extra stock beneath the original name plate, rather than regular rows. Edit that SVG if you want a different type composition on phones.
 
 Find the page-specific block in mobile.css:
 - Opening: .front-page .poster, .hero-photo, .hero-tag, navigation patches and film-strip.
@@ -146,8 +148,26 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run test:responsive
 ```
-This starts a temporary local server and checks all ten pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working browser binary and the cloud browser could not connect to the local server, so the real-browser test and screenshot review have not been run here. Run the optional check and review the visual composition in the Vercel preview before merging.
+This starts a temporary local server and checks all ten pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working Chromium executable, so the real-browser test and screenshot review have not been completed here. The build, original-file comparison, local HTTP serving and estimated transformed label bounds passed. The label estimates cover seven widths (320, 350, 380, 390, 430, 600, 760) in all three languages. This is not a substitute for rendering. The browser test additionally checks opening navigation hit targets in all languages. Run it and review the Vercel preview before merging.
 
 ## Reference images
 
 Historical reference images remain credited in the inspiration page (MoMA, Musée des Arts Décoratifs, Fondazione Bonotto, Museo Jumex, Film Forum and Criterion). Review all necessary image permissions and licensing before public publication; replace or link to originals where appropriate. Personal photos and published project details are in the source. No new personal photographs or external reference images were added in this update.
+
+
+## Continuous Edition — art direction and editing notes
+
+The original name artwork, split-screen photos, photographic filters, desert picture, stock film frames, independent ink letters, references, language choices and page identities remain as approved. No AI retouching, upscaling, replacements, or changed source crops. All forty assets in the downloaded repo compare byte-for-byte with the new package. Only page stylesheet links and decorative navigation suffixes changed in the HTML. The original JavaScript text files and published writing data are byte-identical.
+
+- **Typography:** Jost Bold (geometric modernist); Barlow Condensed Bold (elongated print headlines); Bodoni Moda Bold Italic (high-contrast Italian-style editorial lettering). Each is bundled locally with its SIL Open Font License. The large Alice/dos/santos SVG is untouched. Body copy is untouched. Change `--display-geo`, `--display-cond`, or `--display-italic` in edition8.css to try alternative pairings; search the per-title selectors to swap a single face. Avoid text shadows or cloned offset type.
+- **Continuous montage:** the opening reel and interchapter film strip sit across angled seams. Their original images and perforations remain; the carrier uses existing teal, blue and berry inks. `--splice` controls overlap amount. The writing entrance has an angled leading edge; thick black divider borders are removed from secondary spreads, case studies and inspiration pages.
+- **Mobile:** the appended Continuous Edition block in mobile.css is the easiest place to edit. `--opening-base` and `--opening-art` preserve the earlier mobile name and portrait dimensions. The added paper under the artwork allows the five navigation titles to cross independent axes without masking the portrait. Each has `--label-x` (horizontal offset), `--label-y` (vertical offset), `--label-w` (width), `--label-transform` and `--label-cut`. Keep actual links separated and test English, Portuguese and Italian. The added optical rim impressions are pointer-events:none and can be adjusted under the last mobile media block.
+- **Other chapters on mobile:** colored asymmetric title rails; irregular image-to-copy seams in work/design; an interlocked contact sheet and biography; a diagonal writing archive and mixed editorial faces; angled inspiration notes and optical folds; case-study paper cuts. The source images and original photo framing rules were not rewritten. A few section seams and headings intentionally overlap the edge of the adjacent artwork.
+- **Public/private:** no public publishing or draft editing interfaces. Publishing remains source-file editing only.
+- **Animation:** existing title-motion endpoint and film development animation retained. New geometry is mostly static; existing motion remains under reduced-motion preferences.
+
+### ZIP structure (important)
+
+This archive has exactly one top-level folder, `alice-portfolio-github-v8/`. It belongs **at the root of alice-portfolio-2026**, alongside the repository README, not inside another same-named folder. The deployable site is inside `alice-portfolio-github-v8/dist/`.
+
+If GitHub's browser upload refuses directories, use GitHub Desktop (clone the existing repository, open its local folder in Finder, merge the extracted project's files, then review and commit) or the terminal commands above. Do not upload the ZIP itself or a nested wrapper folder. An optional pull request is the safest way to review Vercel's preview before publishing.

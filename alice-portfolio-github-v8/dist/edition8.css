@@ -1,0 +1,61 @@
+/* Edition VIII — montage continuity.
+   Original photographic plates, filters, crop settings and SVGs are not edited.
+   This is an additive display-type and section-edge layer. */
+@font-face{font-family:Montage Grotesk;src:url("assets/fonts/Jost_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Montage Condensed;src:url("assets/fonts/BarlowCondensed_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Montage Didone;src:url("assets/fonts/BodoniModa_700Bold_Italic.ttf") format("truetype");font-style:italic;font-weight:700;font-display:swap}
+:root{
+  --display-geo:"Montage Grotesk",Arial,sans-serif;
+  --display-cond:"Montage Condensed","Arial Narrow",Arial,sans-serif;
+  --display-italic:"Montage Didone",Georgia,serif;
+  --splice:clamp(15px,2.4vw,38px);
+  --opening-splice:clamp(8px,1.2vw,16px);
+}
+/* Alternate geometric, elongated and high-contrast faces. The title plate
+   (Alice/dos/santos) is intentionally excluded. The words still translate. */
+.front-page .composition-link{font-family:var(--display-geo);font-weight:700;letter-spacing:-.045em}
+.front-page .other-link{font-family:var(--display-cond);letter-spacing:-.025em;line-height:.94}
+.front-page .opening-writing,.front-page .gate-link{font-family:var(--display-italic);font-weight:700;font-style:italic}
+.front-page .opening-inspo{font-family:var(--display-cond);font-weight:700}
+.front-page .art-link{font-weight:700;border:0;text-shadow:none!important;box-shadow:none!important;line-height:.97;padding:15px 23px;isolation:isolate}
+.front-page .nav-work{font-family:var(--display-geo);font-style:normal;letter-spacing:-.055em;transform:rotate(-8deg) skewX(-9deg);clip-path:polygon(0 12%,100% 0,94% 100%,3% 86%)}
+.front-page .nav-design{font-family:var(--display-cond);font-style:normal;font-size:clamp(27px,4vw,58px);letter-spacing:-.04em;transform:rotate(9deg) skewX(9deg);clip-path:polygon(0 0,94% 9%,100% 100%,6% 91%)}
+.front-page .nav-person{font-family:var(--display-italic);font-style:italic;transform:rotate(7deg) skewX(-7deg);clip-path:polygon(0 9%,96% 0,100% 88%,2% 100%)}
+.front-page .nav-inspo{font-family:var(--display-cond);font-style:normal;letter-spacing:-.025em;transform:rotate(-8deg) skewX(6deg);clip-path:polygon(5% 0,100% 6%,94% 100%,0 89%)}
+.front-page .art-link:focus-visible{clip-path:none;outline:3px solid var(--ivory);outline-offset:2px}
+.front-page .gate-link{transform:rotate(-9deg) skewX(-8deg);padding:12px 28px;clip-path:polygon(0 8%,98% 0,100% 93%,4% 100%)}
+.front-page .gate-link:focus-visible{clip-path:none}
+.chapter-collage-work .chapter-header h1,.work-gallery .project-info h2{font-family:var(--display-cond);font-style:normal;font-weight:700}
+.chapter-collage-design .chapter-header h1,.design-gallery .project-info h2{font-family:var(--display-geo);font-style:normal;font-weight:700}
+.chapter-collage-about .chapter-header h1,.writing-cover-caption h1,.case-title h1,.case-piece h2{font-family:var(--display-italic);font-style:italic;font-weight:700}
+/* The collage sections share a cutting line instead of black dividers.
+   Film perforations are retained, but their stock becomes a colored splice. */
+.front-page .opening{position:relative;background:var(--teal)}
+.front-page .filmstrip{z-index:4;margin-top:calc(-1 * var(--opening-splice));height:calc(124px + var(--opening-splice));padding-top:calc(15px + var(--opening-splice));background:linear-gradient(104deg,var(--blue) 0 27%,var(--ink) 27% 72%,var(--teal) 72%);clip-path:polygon(0 0,31% 9%,66% 3%,100% 14%,100% 100%,0 100%)}
+.front-page .filmstrip::before{top:calc(4px + var(--opening-splice))}
+.front-page .art-index{background:var(--berry);isolation:isolate}
+.front-page .index-collage-one{z-index:1}
+.front-page .contact-cut{z-index:3;margin-top:calc(-1 * var(--splice));margin-bottom:calc(-1 * var(--splice));height:calc(clamp(78px,11vw,146px) + var(--splice) * 2);padding-block:calc(16px + var(--splice));border:0;background:linear-gradient(108deg,var(--teal) 0 30%,var(--ink) 30% 68%,var(--berry) 68%);clip-path:polygon(0 8%,27% 0,67% 13%,100% 5%,100% 91%,72% 100%,35% 90%,0 100%)}
+.front-page .contact-cut::before{top:calc(4px + var(--splice))}
+.front-page .contact-cut::after{bottom:calc(4px + var(--splice))}
+.front-page .index-collage-two{z-index:2}
+.front-page .writing-gate{z-index:3;border-top:0;margin-top:calc(-1 * var(--splice));clip-path:polygon(0 0,25% 5%,63% 1%,100% 8%,100% 100%,0 100%)}
+.front-page .writing-gate::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:1;background:var(--ochre);clip-path:polygon(0 0,37% 0,0 24%);mix-blend-mode:multiply;opacity:.65}
+.front-page .edition-footer{border-top:0}
+/* Secondary spreads: remove the dead rules, leave existing color identities. */
+.work-gallery>.project-spread:nth-child(n),.design-gallery>.project-spread:nth-child(n){border:0}
+.work-gallery,.design-gallery{border-top:0}
+.work-gallery>.project-spread:nth-child(2),.work-gallery>.project-spread:nth-child(3){isolation:isolate}
+.work-gallery>.project-spread:nth-child(3)::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--lime);clip-path:polygon(0 0,24% 0,0 40%);z-index:-1}
+.about-photo-set{border-right:0}
+.about-page .about-bio{position:relative;isolation:isolate}
+.about-page .about-bio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--red);clip-path:polygon(0 0,15% 0,0 23%);opacity:.75}
+.chapter-bottom,.work-page .chapter-bottom{border-top:0}
+.archive-rail{border-block:0;position:relative}
+.writing-cover-caption{border-top:0;background:var(--ink);clip-path:polygon(0 0,39% 8%,72% 0,100% 10%,100% 100%,0 100%)}
+.inspo-page .inspo-lede,.inspo-page .reference-list .scrap-spread{border:0}
+.inspo-page .reference-list .scrap-spread{isolation:isolate}
+.inspo-page .reference-list .scrap-spread::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background:var(--scrap-paper);opacity:.22;clip-path:polygon(0 0,40% 0,0 11%)}
+.case-intro,.case-piece:nth-child(n){border:0}
+.case-piece:nth-child(even)::before{right:auto;left:-70px;top:-120px}
+@media(prefers-reduced-motion:reduce){.front-page .art-link,.front-page .gate-link,.front-page .composition-link{transition:none!important}}

@@ -1,5 +1,6 @@
 // Optional real-browser smoke test. See README for installing Playwright locally.
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium }=createRequire(import.meta.url)('playwright');
 import { spawn } from 'node:child_process';
 import { mkdir, readdir } from 'node:fs/promises';
 const base='http://localhost:3137';
@@ -27,6 +28,26 @@ try{
         broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).length
       }));
       if(result.viewport!==mobile||result.over||result.drafts||result.privateText||result.broken)warnings.push(width+' '+name+' '+JSON.stringify(result));
+      if(name==='index.html'){
+        for(const language of ['pt','it','en']){
+          await page.locator('.language [data-lang="'+language+'"]').click();
+          await page.evaluate(()=>document.fonts.ready);
+          const problems=await page.evaluate(()=>{
+            const links=[...document.querySelectorAll('.poster a[href]')];
+            const w=innerWidth, bad=[];
+            for(const a of links){
+              a.scrollIntoView({block:'center',behavior:'instant'});
+              const r=a.getBoundingClientRect(), s=getComputedStyle(a);
+              const pt=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+              if(!a.innerText.trim()||s.display==='none'||r.left<-1||r.right>w+1||
+                !pt||!(a===pt||a.contains(pt)))bad.push(a.className+' invisible, clipped, or covered');
+            }
+            return bad;
+          });
+          if(problems.length)warnings.push(width+' '+language+' opening: '+problems.join('; '));
+        }
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      }
       if(name==='writing.html'){
         await page.getByRole('button',{name:'Test publication'}).click();
         if(!await page.locator('#writingReader').isVisible())warnings.push(width+' writing reader failed');
