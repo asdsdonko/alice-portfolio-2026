@@ -32,7 +32,8 @@ assert.match(css,/@media\(max-width:760px\)[\s\S]*\.art-fish \.art-fish-final\{g
 assert.match(css,/@media\(max-width:760px\)[\s\S]*\.art-fish \.art-sequence\{grid-column:1\/9;grid-row:2/);
 assert.match(read('about.html'),/href="about.css"/);
 assert.doesNotMatch(read('index.html'),/href="about.css"/);
-assert.match(read('about.css'),/--about-wine:#782E40/);
-assert.match(read('assets/cover-about.svg'),/height="760" fill="#782E40"/);
-assert.match(read('assets/index-person.svg'),/fill="#e9b943"/);
-console.log('Fishbowl process precedes final in HTML and both layout breakpoints; About palette scoped to its page and homepage yellow retained.');
+assert.match(read('about.css'),/--about-field:#334780/);
+assert.match(read('assets/cover-about.svg'),/height="760" fill="#334780"/);
+assert.match(read('assets/index-person.svg'),/M0 0H805L642 760H0Z" fill="#9b3152"/);
+assert.match(read('assets/index-person.svg'),/cx="247" cy="340" r="310" fill="#29468c"/);
+console.log('Fishbowl process precedes final in HTML and both layout breakpoints; About palette scoped to its page and desert backdrop restored to burgundy and blue.');

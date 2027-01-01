@@ -1,37 +1,38 @@
-/* Burgundy edition — personal chapter only. The homepage's mustard plate stays unchanged. */
+/* Chromatic edition — personal chapter only. The homepage's mustard plate stays unchanged. */
 .about-page {
-  --about-wine:#782E40;
-  --about-dark:#492432;
+  --about-field:#334780;
+  --about-dark:#222e50;
   --about-paper:#E8DFCA;
   --about-blue:#334780;
   --about-rose:#C58D9E;
   --about-ink:#191917;
-  --yellow:var(--about-rose);
-  background:var(--about-wine);
+  --about-yellow:#ddb641;
+  --yellow:var(--about-yellow);
+  background:var(--about-field);
   color:var(--about-paper);
 }
-.about-page .chapter-collage-about{background:var(--about-wine)}
+.about-page .chapter-collage-about{background:var(--about-field)}
 .about-page .chapter-collage .chapter-mast .mast-home{background:var(--about-dark);color:var(--about-paper);border-color:var(--about-paper)}
 .about-page .chapter-collage .chapter-language{background:var(--about-dark)}
 .about-page .chapter-collage .chapter-header h1,.about-page .chapter-collage .chapter-header p{color:var(--about-paper)}
 /* Paper and ink continue through the photographic montage; nothing is placed over the biography. */
-.about-page .about-editorial{background:var(--about-wine)}
-.about-page .about-photo-set{background:var(--about-rose);border:0}
+.about-page .about-editorial{background:var(--about-field)}
+.about-page .about-photo-set{background:var(--about-paper);border:0}
 .about-page .about-photo-set::before{background:var(--about-paper)}
 .about-page .about-bio{background:var(--about-paper);color:var(--about-ink);padding-inline:10%}
-.about-page .about-bio::before{background:var(--about-blue);opacity:1;clip-path:polygon(0 0,21% 0,0 19%)}
-.about-page .about-bio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--about-rose);clip-path:polygon(100% 75%,100% 100%,68% 100%);opacity:.8}
-.about-page .about-interests{position:relative;isolation:isolate;background:var(--about-wine);color:var(--about-paper);padding-top:clamp(30px,4vw,64px)}
-.about-page .about-interests::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--about-blue);clip-path:polygon(68% 0,100% 0,100% 66%,89% 42%)}
+.about-page .about-bio::before{background:var(--about-yellow);opacity:1;clip-path:polygon(0 0,21% 0,0 19%)}
+.about-page .about-bio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--about-rose);clip-path:polygon(100% 75%,100% 100%,84% 100%);opacity:.8}
+.about-page .about-interests{position:relative;isolation:isolate;background:var(--about-field);color:var(--about-paper);padding-top:clamp(30px,4vw,64px)}
+.about-page .about-interests::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--about-yellow);clip-path:polygon(68% 0,100% 0,100% 66%,89% 42%)}
 .about-page .about-interests h2{font-family:var(--display-italic);font-weight:700;font-style:italic;font-size:clamp(36px,5vw,68px);transform:rotate(-4deg) skewX(-5deg);transform-origin:5% 50%;margin-bottom:clamp(20px,3vw,40px)}
 .about-page .interest-roll{background:var(--about-dark)}
 .about-page .interest{background:var(--about-dark);color:var(--about-paper)}
-.about-page .chapter-bottom{background:var(--about-rose);color:var(--about-ink);border:0}
+.about-page .chapter-bottom{background:var(--about-yellow);color:var(--about-ink);border:0}
 .about-page .chapter-bottom .small-link{background:var(--about-dark);color:var(--about-paper)}
-.about-page .edition-footer{background:var(--about-wine);color:var(--about-paper);border:0}
+.about-page .edition-footer{background:var(--about-field);color:var(--about-paper);border:0}
 .about-page :focus-visible{outline:3px solid var(--about-rose);outline-offset:3px}
 @media(max-width:760px){
-  .about-page .chapter-collage-about .chapter-header{background:var(--about-wine)!important}
+  .about-page .chapter-collage-about .chapter-header{background:var(--about-field)!important}
   .about-page .about-bio{padding-inline:var(--pocket-pad)}
   .about-page .about-bio::before{clip-path:polygon(0 0,27% 0,0 7%)}
   .about-page .about-bio::after{clip-path:polygon(100% 93%,100% 100%,70% 100%)}

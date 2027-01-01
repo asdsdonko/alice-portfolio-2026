@@ -31,6 +31,8 @@
 /* The collage sections share a cutting line instead of black dividers.
    Film perforations are retained, but their stock becomes a colored splice. */
 .front-page .opening{position:relative;background:var(--teal)}
+/* Opening title plate only: the exposed wedge between red and blue is ochre. */
+@media(min-width:761px){.front-page .poster{background:#e9b943}}
 .front-page .filmstrip{z-index:4;margin-top:calc(-1 * var(--opening-splice));height:calc(124px + var(--opening-splice));padding-top:calc(15px + var(--opening-splice));background:linear-gradient(104deg,var(--blue) 0 27%,var(--ink) 27% 72%,var(--teal) 72%);clip-path:polygon(0 0,31% 9%,66% 3%,100% 14%,100% 100%,0 100%)}
 .front-page .filmstrip::before{top:calc(4px + var(--opening-splice))}
 .front-page .art-index{background:var(--berry);isolation:isolate}
@@ -63,6 +65,6 @@
 /* AdLibs update: bring the portrait section forward, restore the warm yellow.
    The existing SVG's image data and print filter are unchanged. */
 .front-page .index-collage-one{aspect-ratio:1440/625;min-height:300px}
-.front-page .index-collage-two{background:var(--yellow)}
+.front-page .index-collage-two{background:var(--berry)}
 .front-page .art-link.nav-person{background:var(--yellow);color:var(--ink)}
 .front-page .art-link.nav-person:hover,.front-page .art-link.nav-person:focus-visible{background:var(--ivory);color:var(--ink)}

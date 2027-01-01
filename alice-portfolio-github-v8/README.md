@@ -1,6 +1,6 @@
 # Alice Dos Santos — Um Filme em Construção
 
-Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **Artwork Edition**, built incrementally from the last AdLibs Edition, is based on GitHub main commit `5e173fcd1d29dfc4d384d32add6d104e17962e1e`. It adds a full AdLibs case study and makes three targeted homepage adjustments; the previously approved Continuous Edition is retained. No changes were pushed to GitHub.
+Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **Work Archive Edition** packages the latest locally reviewed preview, including the earlier refinements, artwork and AdLibs case studies, and the continuous Work page. It is not a fresh GitHub checkout; compare your latest changes before merging. No changes were pushed to GitHub.
 
 ## Update the existing GitHub repository safely
 
@@ -11,16 +11,16 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
    git clone https://github.com/asdsdonko/alice-portfolio-2026.git
    cd alice-portfolio-2026
    ```
-2. If already cloned, run `git pull` and check `git status`. Keep or commit any uncommitted edits before continuing. If new commits exist after the snapshot above, compare/merge those changes rather than overwriting them.
-3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-artwork-edition/alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
+2. If already cloned, run `git pull` and check `git status`. Keep or commit any uncommitted edits before continuing. Compare your current GitHub version with the extracted files and merge newer changes rather than overwriting them.
+3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-work-archive-edition/alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
 4. From inside the project folder, run `npm run build` and `npm run dev` (Node 20+). Open http://localhost:3000.
 5. Use a review branch or a GitHub pull request if you'd like a Vercel preview before publishing:
    ```sh
-   git switch -c artwork-edition
+   git switch -c work-archive-edition
    git add .
    git diff --cached --stat
-   git commit -m "Add artwork collection to Design"
-   git push -u origin artwork-edition
+   git commit -m "Update work archive and internship skills"
+   git push -u origin work-archive-edition
    ```
    Open a pull request to main, inspect the preview, and merge only when satisfied. You can instead commit to main directly if you want immediate production deployment.
 6. On Vercel: Framework Other; Root Directory `alice-portfolio-github-v8`; Build Command `npm run build`; Output Directory `dist`; Production Branch `main`. No environment variables. After the merge, check Deployments for the latest commit and Ready status. Don't redeploy an older snapshot. Hard refresh if your browser retains the old site.
@@ -36,7 +36,11 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
 | dist/index.html | Opening composition, film-strip and chapter navigation |
 | dist/about.html | About layout, biography fallback and interests |
 | dist/script.js | EN/PT/IT biography (bio1, bio2), interests dialogs and core interactions |
-| dist/work.html, dist/design.html | Published project listing |
+| dist/work.html | One-page work archive: engineering, teaching, community, consulting, research, policy |
+| dist/work-archive.js | Work archive translations, including internship descriptions and skill lists |
+| dist/work-archive.css | Work archive editorial layouts and responsive styles |
+| dist/cursor.css | Star cursor styles |
+| dist/design.html | Published design and artwork listing |
 | dist/project-*.html | Full case studies, diagrams, pictures and captions |
 | dist/case-studies.js | Case-study text in three languages |
 | dist/writing.html | Published writing archive and reader |
@@ -205,7 +209,7 @@ The new collection was built from the previous delivered AdLibs ZIP, not a fresh
 
 
 ## Refinements edition — January 1, 2027
-Source: latest GitHub main snapshot d877c6e5617e73b670c72268fb7efab9b8fcc82e. No live changes were made. Unzip the outer folder `alice-portfolio-primary-edition`; its inner `alice-portfolio-github-v8` matches the existing repository folder. Do not nest it inside another v8 folder.
+Source: latest GitHub main snapshot d877c6e5617e73b670c72268fb7efab9b8fcc82e. No live changes were made. Unzip the outer folder `alice-portfolio-chromatic-edition`; its inner `alice-portfolio-github-v8` matches the existing repository folder. Do not nest it inside another v8 folder.
 
 - A losslessly rotated copy of the merchandise artwork is displayed in landscape; the original still exists.
 - The lake painting is centered on an eight-column desktop spread (roughly 57–58% viewport), six columns on mobile. Full-size expansion remains intact.
@@ -229,3 +233,18 @@ For a small update rather than re-uploading everything, copy the changed files l
 - The About chapter uses oxblood burgundy with dusty rose, cream and deep blue. The windblown portrait uses a stronger neutral monochrome tone curve; its original embedded pixels and crop have not changed.
 - Lake and reflections has three equal-sized frames in one filmstrip, desktop and mobile, all individually expandable. No separate final-image feature.
 - The navigation concept is intentionally unchanged pending creative direction. Build checks passed; live browser rendering still requires a working browser.
+
+
+## Chromatic edition
+- About Me now uses ultramarine blue, warm yellow and restrained dusty pink. The original printed portrait filter is restored with a small contrast adjustment, avoiding harsh blacks and keeping detailed midtones. No embedded photographic bytes or crop geometry were changed.
+- The desert composition restores the earlier burgundy field with a blue disc in place of its large yellow field. The photograph itself retains the exact high-contrast monochrome filter, letterforms and crop. The opening title screen and other homepage sections are unchanged.
+- The build checks these scoped edits. Browser rendering has not been verified.
+
+## Work Archive Edition updates
+
+- One continuous Work page with AWS internships, section leading, residential work, Dialekt tutoring, M1 Finance consulting, ambulance research, cultural survival, Lost in Translation and AI policy memo.
+- AWS descriptions and skills are visible without an illustration or expandable panel. M1 also has a concise skills line.
+- Teaching and community screenshots are supporting material, linked to the original images; research charts and policy memo excerpt have modest viewing sizes.
+- To edit the displayed copy, change the fallback in dist/work.html and the corresponding en, pt and it keys in dist/work-archive.js. The work page CSS is scoped to .work-archive; mobile overrides appear at the bottom.
+- The star cursor is controlled in dist/cursor.css.
+- Static build and desktop preview verified; the new internship mobile layout is responsive by CSS but was not visually tested at every size.

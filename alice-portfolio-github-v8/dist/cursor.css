@@ -1,0 +1,9 @@
+/* Native, lightweight watercolor cursor. Touch users retain their usual interaction. */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url("assets/star-cursor-active.png") 16 16, auto; }
+  a, button, summary, [role="button"], label[for], .ad-zoom, .wa-external {
+    cursor: url("assets/star-cursor.png") 16 16, pointer !important;
+  }
+  input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"] { cursor: text; }
+  input[type="range"], select, video { cursor: auto; }
+}

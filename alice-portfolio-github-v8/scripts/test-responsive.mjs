@@ -93,7 +93,7 @@ try{
       }
       if(name==='about.html'){
         const wine=await page.locator('.chapter-collage-about').evaluate(e=>getComputedStyle(e).backgroundColor);
-        if(wine!=='rgb(120, 46, 64)')warnings.push(width+' about palette failed: '+wine);
+        if(wine!=='rgb(51, 71, 128)')warnings.push(width+' about palette failed: '+wine);
         for(const language of ['pt','it','en']){
           await page.locator('[data-lang="'+language+'"]').first().click();
           if(await page.locator('html').getAttribute('lang')!==language)warnings.push(width+' about language failed');
