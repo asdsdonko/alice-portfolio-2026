@@ -1,6 +1,6 @@
 # Alice Dos Santos — Um Filme em Construção
 
-Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **AdLibs Edition** is based on GitHub main commit `5e173fcd1d29dfc4d384d32add6d104e17962e1e`. It adds a full AdLibs case study and makes three targeted homepage adjustments; the previously approved Continuous Edition is retained. No changes were pushed to GitHub.
+Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **Artwork Edition**, built incrementally from the last AdLibs Edition, is based on GitHub main commit `5e173fcd1d29dfc4d384d32add6d104e17962e1e`. It adds a full AdLibs case study and makes three targeted homepage adjustments; the previously approved Continuous Edition is retained. No changes were pushed to GitHub.
 
 ## Update the existing GitHub repository safely
 
@@ -12,15 +12,15 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
    cd alice-portfolio-2026
    ```
 2. If already cloned, run `git pull` and check `git status`. Keep or commit any uncommitted edits before continuing. If new commits exist after the snapshot above, compare/merge those changes rather than overwriting them.
-3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-adlibs-edition/alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
+3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-artwork-edition/alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
 4. From inside the project folder, run `npm run build` and `npm run dev` (Node 20+). Open http://localhost:3000.
 5. Use a review branch or a GitHub pull request if you'd like a Vercel preview before publishing:
    ```sh
-   git switch -c adlibs-edition
+   git switch -c artwork-edition
    git add .
    git diff --cached --stat
-   git commit -m "Add AdLibs case study and refine homepage"
-   git push -u origin adlibs-edition
+   git commit -m "Add artwork collection to Design"
+   git push -u origin artwork-edition
    ```
    Open a pull request to main, inspect the preview, and merge only when satisfied. You can instead commit to main directly if you want immediate production deployment.
 6. On Vercel: Framework Other; Root Directory `alice-portfolio-github-v8`; Build Command `npm run build`; Output Directory `dist`; Production Branch `main`. No environment variables. After the merge, check Deployments for the latest commit and Ready status. Don't redeploy an older snapshot. Hard refresh if your browser retains the old site.
@@ -127,7 +127,7 @@ SVG collages (especially index-person.svg desert composition and cover-about.svg
 
 ## Pocket edition: edit mobile separately
 
-mobile.css loads after edition8.css on all eleven pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. The earlier desktop sheets remain unchanged; edition8.css supplies the new cross-screen display typography and montage seams. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into five independently angled cut-paper entrances with extra stock beneath the original name plate, rather than regular rows. Edit that SVG if you want a different type composition on phones.
+mobile.css loads after edition8.css on all twelve pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. The earlier desktop sheets remain unchanged; edition8.css supplies the new cross-screen display typography and montage seams. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into five independently angled cut-paper entrances with extra stock beneath the original name plate, rather than regular rows. Edit that SVG if you want a different type composition on phones.
 
 Find the page-specific block in mobile.css:
 - Opening: .front-page .poster, .hero-photo, .hero-tag, navigation patches and film-strip.
@@ -148,7 +148,7 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run test:responsive
 ```
-This starts a temporary local server and checks all eleven pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working Chromium executable, so the real-browser test and screenshot review have not been completed here. The build verifies links, JavaScript syntax, public editing isolation, all eight asset hashes and dimensions, translation keys and a lightbox interaction fixture. The new browser test also checks the AdLibs lightbox and language controls. This is not a substitute for rendering. The browser test additionally checks opening navigation hit targets in all languages. Run it and review the Vercel preview before merging.
+This starts a temporary local server and checks all twelve pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working Chromium executable, so the real-browser test and screenshot review have not been completed here. The build verifies links, JavaScript syntax, public editing isolation, all eight asset hashes and dimensions, translation keys and a lightbox interaction fixture. The new browser test also checks the AdLibs lightbox and language controls. This is not a substitute for rendering. The browser test additionally checks opening navigation hit targets in all languages. Run it and review the Vercel preview before merging.
 
 ## Reference images
 
@@ -168,7 +168,7 @@ The original name artwork, split-screen photos, photographic filters, desert pic
 
 ### ZIP structure (important)
 
-This archive has one uniquely named outer folder, `alice-portfolio-adlibs-edition/`, containing `alice-portfolio-github-v8/`. Discard the outer folder when merging. It belongs **at the root of alice-portfolio-2026**, alongside the repository README, not inside another same-named folder. The deployable site is inside `alice-portfolio-github-v8/dist/`.
+This archive has one uniquely named outer folder, `alice-portfolio-artwork-edition/`, containing `alice-portfolio-github-v8/`. Discard the outer folder when merging. It belongs **at the root of alice-portfolio-2026**, alongside the repository README, not inside another same-named folder. The deployable site is inside `alice-portfolio-github-v8/dist/`.
 
 If GitHub's browser upload refuses directories, use GitHub Desktop (clone the existing repository, open its local folder in Finder, merge the extracted project's files, then review and commit) or the terminal commands above. Do not upload the ZIP itself or a nested wrapper folder. An optional pull request is the safest way to review Vercel's preview before publishing.
 
@@ -195,3 +195,16 @@ If GitHub's browser upload refuses directories, use GitHub Desktop (clone the ex
 4. Commit both the new HTML and MP4 (or embed) to your review branch. The commercial section is already styled for 16:9 video and does not autoplay.
 
 No actual commercial video has been supplied yet; the page has a noninteractive placeholder instead.
+
+
+## Artwork collection (2022–2026)
+
+The Design listing now links to `dist/project-artwork.html` rather than the FloToon Network entry. FloToon remains on Selected Work, with its existing project file; the AdLibs case study and the rest of the existing site are unchanged.
+
+- `dist/project-artwork.html`: individual artwork sections, artwork images, captions, five fishbowl stages, three lake stages.
+- `dist/artwork.js`: English, Portuguese and Italian text. Keep the `data-t` key in the HTML and edit its matching translations here.
+- `dist/artwork.css`: art-directed cover, continuous spreads, film-frame process sequences and independent layouts below 760px.
+- `dist/assets/artwork/*.png`: full-size lossless crops of all twelve photographs. The canvas images were straightened and cropped geometrically to remove much of the background without generating or retouching pixels. The Joe paper edges and tiny areas of fingers remain in a few photographs to avoid cutting away artwork. The smaller WebP versions in `previews/` are for faster initial loading, while each image link expands its full-size PNG in the shared existing image viewer.
+- To add art, add a full-size image plus a lightweight matching preview, duplicate a figure in the HTML, specify image width and height, update caption translations if needed, and add a matching entry to the artwork test. Run `npm run build` then preview on both desktop and phone.
+
+The new collection was built from the previous delivered AdLibs ZIP, not a fresh live GitHub checkout. If there have been independent changes in GitHub, merge these files rather than overwriting them. The build checks all twelve image links, dimensions, translations, scripts, and absence of public editors. The optional responsive browser test also covers the image viewer on the new page.
