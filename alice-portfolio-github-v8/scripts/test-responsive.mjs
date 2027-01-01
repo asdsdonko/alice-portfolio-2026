@@ -83,17 +83,17 @@ try{
       if(name==='project-artwork.html'){
         const correctOrder=await page.locator('.art-fish').evaluate(s=>s.querySelector('.art-sequence').getBoundingClientRect().bottom<s.querySelector('.art-fish-final').getBoundingClientRect().top+20);
         if(!correctOrder)warnings.push(width+' fishbowl process order failed');
-        const lake=page.locator('.art-lake-final img');
-        await lake.scrollIntoViewIfNeeded();
-        const ratio=await lake.evaluate(async i=>{await i.decode();return i.clientWidth/innerWidth});
-        if(mobile?ratio<.55||ratio>.85:ratio<.50||ratio>.65)warnings.push(width+' lake width ratio '+ratio);
-        await page.locator('.art-lake-final .ad-zoom').click();
+        const lakeFrames=page.locator('.art-lake .art-frames .ad-zoom');
+        if(await lakeFrames.count()!==3)warnings.push(width+' lake triptych count');
+        const rects=await lakeFrames.evaluateAll(links=>links.map(l=>{const r=l.getBoundingClientRect();return {y:r.top,w:r.width}}));
+        if(rects.some(r=>Math.abs(r.y-rects[0].y)>2||Math.abs(r.w-rects[0].w)>2))warnings.push(width+' lake strip alignment');
+        await lakeFrames.last().click();
         if(!await page.locator('#adLightbox').isVisible())warnings.push(width+' artwork expansion failed');
         await page.locator('#adClose').click();
       }
       if(name==='about.html'){
-        const green=await page.locator('.chapter-collage-about').evaluate(e=>getComputedStyle(e).backgroundColor);
-        if(green!=='rgb(54, 83, 71)')warnings.push(width+' about palette failed: '+green);
+        const wine=await page.locator('.chapter-collage-about').evaluate(e=>getComputedStyle(e).backgroundColor);
+        if(wine!=='rgb(120, 46, 64)')warnings.push(width+' about palette failed: '+wine);
         for(const language of ['pt','it','en']){
           await page.locator('[data-lang="'+language+'"]').first().click();
           if(await page.locator('html').getAttribute('lang')!==language)warnings.push(width+' about language failed');

@@ -3,6 +3,7 @@
  <path d="M0 416L178 374L420 490H0Z" fill="#24211d"/>
  <path d="M252 490L340 361 420 406V490Z" fill="#29468c"/>
  <circle cx="366" cy="84" r="57" fill="#29468c"/>
+ <circle cx="366" cy="84" r="66" fill="none" stroke="#e9b943" stroke-width="11" stroke-dasharray="114 301" transform="rotate(-110 366 84)"/>
  <g font-family="Arial Black,Arial,sans-serif" font-weight="950" fill="#f0e7d2" letter-spacing="-9">
   <text x="11" y="153" font-size="113" transform="rotate(-8 11 153) skewX(-4)">alice</text>
   <text x="-2" y="385" font-size="112" transform="rotate(-9 10 385) scale(1 .99)">santos</text>
@@ -12,5 +13,5 @@
  <ellipse rx="35" ry="14"/><ellipse rx="44" ry="21"/><ellipse rx="53" ry="28"/><ellipse rx="62" ry="35"/><ellipse rx="71" ry="42"/><ellipse rx="80" ry="49"/>
  </g>
  <text x="292" y="307" font-family="Georgia,serif" font-weight="bold" font-size="119" font-style="italic" fill="none" stroke="#e4af49" stroke-width="2" opacity=".72" transform="rotate(-37 292 307) skewX(14)">a</text>
- <g fill="#d5dc66"><circle cx="23" cy="287" r="5"/><circle cx="40" cy="287" r="5"/><circle cx="57" cy="287" r="5"/></g>
+ <g fill="#e9b943"><circle cx="23" cy="287" r="5"/><circle cx="40" cy="287" r="5"/><circle cx="57" cy="287" r="5"/></g>
 </svg>

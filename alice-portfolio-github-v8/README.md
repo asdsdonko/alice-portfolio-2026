@@ -205,7 +205,7 @@ The new collection was built from the previous delivered AdLibs ZIP, not a fresh
 
 
 ## Refinements edition — January 1, 2027
-Source: latest GitHub main snapshot d877c6e5617e73b670c72268fb7efab9b8fcc82e. No live changes were made. Unzip the outer folder `alice-portfolio-eucalyptus-edition`; its inner `alice-portfolio-github-v8` matches the existing repository folder. Do not nest it inside another v8 folder.
+Source: latest GitHub main snapshot d877c6e5617e73b670c72268fb7efab9b8fcc82e. No live changes were made. Unzip the outer folder `alice-portfolio-primary-edition`; its inner `alice-portfolio-github-v8` matches the existing repository folder. Do not nest it inside another v8 folder.
 
 - A losslessly rotated copy of the merchandise artwork is displayed in landscape; the original still exists.
 - The lake painting is centered on an eight-column desktop spread (roughly 57–58% viewport), six columns on mobile. Full-size expansion remains intact.
@@ -222,3 +222,10 @@ For a small update rather than re-uploading everything, copy the changed files l
 - Fishbowl process photos now come first in chronological order, with the complete painting presented as a separate reveal afterward. The artwork cover uses a progress photograph instead of revealing the final state early.
 - To adjust About colors, edit the five `--about-*` color variables in about.css; the vector cover has its own fill and stroke colors in assets/cover-about.svg.
 - The build verifies the new palette, unchanged yellow homepage, and fishbowl reading/layout order. Full visual tests still require a working browser.
+
+
+## Primary edition
+- Yellow ink is added to the opening artwork only: an optical ellipse on desktop and yellow arcs around the blue disc on desktop and mobile. All lower homepage sections and their artwork remain unchanged.
+- The About chapter uses oxblood burgundy with dusty rose, cream and deep blue. The windblown portrait uses a stronger neutral monochrome tone curve; its original embedded pixels and crop have not changed.
+- Lake and reflections has three equal-sized frames in one filmstrip, desktop and mobile, all individually expandable. No separate final-image feature.
+- The navigation concept is intentionally unchanged pending creative direction. Build checks passed; live browser rendering still requires a working browser.
