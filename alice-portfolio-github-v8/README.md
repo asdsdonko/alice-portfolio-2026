@@ -1,34 +1,153 @@
 # Alice Dos Santos — Um Filme em Construção
 
-A static, multilingual editorial portfolio with HTML, SVG, CSS and plain JavaScript. No frameworks, database, or API secrets are required. It can be edited in any text editor and deployed on Vercel.
+Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This update is based on the actual GitHub main snapshot `837246037257fa4eb9c09e2046c5af584878e556` (Update personal interests modal content). Personal wording, existing images, original desktop stylesheet files and case studies are preserved.
 
-## Run locally
-Requires Node 20 or later. Run `npm run dev` and open http://localhost:3000. Run `npm run build` to validate the static source.
+## Update the existing GitHub repository safely
 
-## Edit your portfolio
-- `dist/index.html`: opening composition and index.
-- `dist/work.html`, `dist/design.html`: project listings.
-- `dist/project-flo.html`, `dist/project-ambulance.html`, `dist/project-culture.html`, `dist/project-aws.html`: full case studies. Add sections, images and captions here. Add a new project by copying a project page, changing identifiers and linking it in your listing.
-- `dist/case-studies.js`: EN/PT/IT project section text. The shared case overview comes from `dist/script.js` and `dist/edition2.js`.
-- `dist/writing-posts.js`: published writing. Add a new reviewed draft using the documented object format. Design and writing drafts created in the browser are only stored locally in that browser; move approved work into source files to publish it.
-- `dist/about.html` and `dist/inspiration.html`: personal and visual-reference pages; translated copy is in `dist/edition3.js`.
-- `dist/edition5.css`: ink palette, cutouts, duotones, and motion.
-- `dist/edition6.css`: inspiration scrapbook and credited photographic reference collages.
-- `dist/edition7.css`: latest intersecting typographic shapes. The desert photo treatment and composition are in `dist/assets/index-person.svg`; the About cover is in `dist/assets/cover-about.svg`. The SVG photo contrast curve is editable inside the photoPrint filter, without changing source pixels.
-- `dist/assets/`: photo composites, source-reference images and design graphics. Original personal photos retain their original resolution and have ordinary color/contrast/crop treatments rather than generative retouching. SVGs embed the source photos because standalone SVGs can't reliably load an external image when used as an img. To replace them, use a new SVG with an embedded image at original resolution, or use an ordinary image and CSS crop/filter.
+The ZIP contains the repository layout, including the existing `alice-portfolio-github-v8/` directory. **Do not nest an additional folder inside GitHub or start a new repository.** Keep the directory name because Vercel uses it.
 
-## GitHub and Vercel
-This source is ready to commit to your own **private** GitHub repository. Unzip the archive, open a terminal inside it and run:
+1. Clone your existing repo if you haven't already:
+   ```sh
+   git clone https://github.com/asdsdonko/alice-portfolio-2026.git
+   cd alice-portfolio-2026
+   ```
+2. If already cloned, run `git pull` and check `git status`. Keep or commit any uncommitted edits before continuing. If new commits exist after the snapshot above, compare/merge those changes rather than overwriting them.
+3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
+4. From inside the project folder, run `npm run build` and `npm run dev` (Node 20+). Open http://localhost:3000.
+5. Use a review branch or a GitHub pull request if you'd like a Vercel preview before publishing:
+   ```sh
+   git switch -c pocket-edition
+   git add .
+   git diff --cached --stat
+   git commit -m "Remove public drafts and add pocket edition"
+   git push -u origin pocket-edition
+   ```
+   Open a pull request to main, inspect the preview, and merge only when satisfied. You can instead commit to main directly if you want immediate production deployment.
+6. On Vercel: Framework Other; Root Directory `alice-portfolio-github-v8`; Build Command `npm run build`; Output Directory `dist`; Production Branch `main`. No environment variables. After the merge, check Deployments for the latest commit and Ready status. Don't redeploy an older snapshot. Hard refresh if your browser retains the old site.
 
-```sh
-git init -b main
-git add .
-git commit -m "Initial portfolio source"
-gh auth login
-gh repo create alice-portfolio --private --source=. --push
+## Local development
+
+`npm run dev` serves the exact deployable `dist/` files, no install required. Refresh after saving. `npm run build` checks HTML links, JavaScript syntax, the public archive regression fixture, and verifies that mobile.css is linked on all pages.
+
+## Map of the source
+
+| File | What to change |
+|---|---|
+| dist/index.html | Opening composition, film-strip and chapter navigation |
+| dist/about.html | About layout, biography fallback and interests |
+| dist/script.js | EN/PT/IT biography (bio1, bio2), interests dialogs and core interactions |
+| dist/work.html, dist/design.html | Published project listing |
+| dist/project-*.html | Full case studies, diagrams, pictures and captions |
+| dist/case-studies.js | Case-study text in three languages |
+| dist/writing.html | Published writing archive and reader |
+| dist/writing-posts.js | Published writing data |
+| dist/inspiration.html | Source references, captions, visual montage |
+| dist/edition2.js, dist/edition3.js, dist/edition4.js | Translations, page behavior |
+| dist/style.css, dist/edition2.css through edition7.css | Original desktop and earlier styles |
+| dist/mobile.css | Pocket edition, loaded last; all rules restricted to small screens |
+| dist/assets/mobile-opening.svg | Mobile-specific opening title composition |
+| dist/assets/ | Photos, SVG collages, project graphics |
+| dist/assets/references/ | Historical art and cinema reference images |
+
+### Editing text and languages
+
+If an HTML element has `data-t="bio1"`, JavaScript replaces its text on load using the active language. Search the key in script.js or edition2–4.js; update the English, Portuguese and Italian values. Keep punctuation and quotes valid JavaScript. The About biography is in script.js, not edition3.js. The source HTML is the fallback when JS is unavailable.
+
+The current personal-interest dialogs are in script.js; keep their translation keys. Removing public writing/design editors did not remove personal-interest or project-detail readers.
+
+### Publish essays and film notes
+
+Edit dist/writing-posts.js. Example (replace the example with your own work):
+
+```js
+window.alicePublishedWriting = [
+  {
+    id: "unique-title",
+    title: "Your essay title",
+    category: "essay", // essay, film or note
+    language: "en",  // en, pt or it
+    date: "2026-12-31",
+    body: "First paragraph.\n\nSecond paragraph."
+  }
+];
 ```
 
-Alternatively, create an empty private GitHub repo through github.com, then set the remote with the URL GitHub gives you and push main. Import that repo into Vercel. The supplied vercel.json sets the build command to npm run build and the output directory to dist. Use the Other framework preset, select the repository root, set Build Command to `npm run build`, Output Directory to `dist`, and leave environment variables empty. Deploy. Every subsequent push to main will trigger a new production deployment. A private GitHub repository keeps the source private, not necessarily the deployed website; review the Vercel deployment access settings before publishing. The existing ChatGPT Site uses a separate hosting workflow.
+Separate objects with commas. Use unique IDs. Readers can filter and open finished writing; there is no public draft editor. The archive in the downloaded commit was empty. The update leaves the actual published data file unchanged.
+
+**Existing local drafts:** no storage is cleared by this update. If you made drafts in the previous live site, export them before upgrading, or, on that same website/domain, use browser DevTools Console to read `localStorage.getItem("alice-writing-drafts-v1")` and `localStorage.getItem("alice-design-drafts")`. Save those results privately and move reviewed material into source files. Do not upload private drafts to GitHub. The new public pages never read or display either draft collection. Because the repository is public, anything committed (including earlier commits) may be publicly readable.
+
+### Publish a design project or technical case study
+
+1. Upload your finished project cover in dist/assets with a short lowercase filename.
+2. Duplicate the existing `project-flo.html` as `project-your-name.html`.
+3. Change the title, data-case-page attribute, cover art, headings, body sections, navigation and captions.
+4. If this is a new project key without a case-studies.js entry, replace the empty data-case-* elements with your own literal text, and remove any data-t attributes copied from the old project unless you add corresponding translation keys. Remove the case-studies.js script from that new page if you don't need its automatic case summary.
+5. Add a new article in dist/design.html inside the design-gallery, using the same structure as the FloToon article:
+   ```html
+   <article class="project-spread">
+     <a class="visual-project" href="project-your-name.html" aria-label="Your project">
+       <img class="project-art" src="assets/your-cover.jpg" alt="Describe the design">
+     </a>
+     <div class="project-info">
+       <p class="project-meta">Medium · year</p>
+       <h2>Your project</h2>
+       <p>A brief description.</p>
+       <a class="small-link" href="project-your-name.html" data-t="viewDetails">Details</a>
+     </div>
+   </article>
+   ```
+6. Include new pages in translations if desired. Copy the footer, language buttons, stylesheet order and navigation from an existing page. Commit the page and its assets together.
+
+### Change a photograph without AI retouching
+
+Upload a JPG/PNG/WebP to dist/assets. For regular HTML images, change the src. For CSS backgrounds, add overrides at the bottom of edition7.css (all screen sizes), or inside the appropriate max-width media query in mobile.css (phone only). Example:
+
+```css
+.poster .hero-photo {
+  background-image: url("assets/alice-portrait.jpg");
+  background-size: cover;
+  background-position: 47% 36%;
+  filter: grayscale(1) contrast(1.4) brightness(.95);
+}
+```
+
+The film strip uses frame-1.jpg through frame-5.jpg; the café portrait is .writing-cover-cafe, About camera portrait is .personal-camera. For black and white, use grayscale(1); increase contrast with contrast(1.4); reduce brightness with brightness(.9). Change background-position to change the crop. A halftone layer uses a radial-gradient plus the image:
+
+```css
+.poster .hero-photo {
+  background-image: radial-gradient(#231e2155 .8px, transparent 1.1px), url("assets/alice-portrait.jpg");
+  background-size: 4px 4px, cover;
+  background-position: 0 0, 47% 36%;
+}
+```
+
+SVG collages (especially index-person.svg desert composition and cover-about.svg) embed their original JPEGs. Their photoPrint filter and nested viewBox control contrast and cropping without replacing source pixels. Adjust with VS Code or an SVG editor; preserve source dimensions and the rest of the collage. Do not apply monochrome to the full artwork if you want its colored shapes to remain colored.
+
+## Pocket edition: edit mobile separately
+
+mobile.css loads after edition7.css on all ten pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. Desktop CSS is untouched. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into an irregular cut-paper index. Edit that SVG if you want a different type composition on phones.
+
+Find the page-specific block in mobile.css:
+- Opening: .front-page .poster, .hero-photo, .hero-tag, navigation patches and film-strip.
+- Work: .work-gallery and individual project art aspect ratios.
+- Design: .design-gallery, title and visual project cards.
+- About: .about-photo-set, .about-bio, .interest-roll.
+- Writing: .writing-cover and .archive-*.
+- Inspiration: .inspo-page, .scrap-spread, image captions.
+- Case studies: .case-cover, .case-intro, .case-piece, .case-diagram.
+
+Chrome: open the local URL, Inspect, then Command+Shift+M to toggle Device Mode. Try 320px, 390px, 430px, 760px, 768px and desktop. The computed Styles panel shows which selector wins; copy your changes into the file. Test all languages and the project links. Use min-height:44px for touch controls, object-fit:contain for artwork that must not be cropped, and background-position for a photo crop.
+
+### Automated checks
+
+`npm run build` is dependency-free and passed on this update. For an optional real-browser test:
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm run test:responsive
+```
+This starts a temporary local server and checks all ten pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working browser binary and the cloud browser could not connect to the local server, so the real-browser test and screenshot review have not been run here. Run the optional check and review the visual composition in the Vercel preview before merging.
 
 ## Reference images
-Original reference images are sourced and credited on the inspiration page (MoMA, Musée des Arts Décoratifs, Fondazione Bonotto, Museo Jumex, Film Forum and Criterion). They are included for contextual commentary, not as portfolio work or implied endorsements. Before making the site public on Vercel, review image permissions and any necessary licensing; replace or link to originals where appropriate. Personal images and project details are included in the source, so review them before publishing.
+
+Historical reference images remain credited in the inspiration page (MoMA, Musée des Arts Décoratifs, Fondazione Bonotto, Museo Jumex, Film Forum and Criterion). Review all necessary image permissions and licensing before public publication; replace or link to originals where appropriate. Personal photos and published project details are in the source. No new personal photographs or external reference images were added in this update.

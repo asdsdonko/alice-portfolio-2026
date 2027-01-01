@@ -1,0 +1,50 @@
+// Optional real-browser smoke test. See README for installing Playwright locally.
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { mkdir, readdir } from 'node:fs/promises';
+const base='http://localhost:3137';
+const server=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'3137'},stdio:'ignore'});
+let browser;
+try{
+  for(let i=0;i<100;i++){try{if((await fetch(base)).ok)break}catch{}await new Promise(r=>setTimeout(r,100))}
+  browser=await chromium.launch();
+  const pages=(await readdir('dist')).filter(x=>x.endsWith('.html'));
+  const warnings=[];
+  await mkdir('responsive-previews',{recursive:true});
+  for(const width of [320,390,430,760,768,1440]){
+    const mobile=width<=760;
+    const page=await browser.newPage({viewport:{width,height:844},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    page.on('pageerror',e=>warnings.push(width+' '+page.url()+': '+e.message));
+    await page.addInitScript(()=>{localStorage.setItem('alice-design-drafts','[{"id":"private","title":"Private design draft"}]');localStorage.setItem('alice-writing-drafts-v1','[{"id":"private","title":"Private essay","body":"Not published.","category":"essay"}]')});
+    await page.route('**/writing-posts.js',r=>r.fulfill({contentType:'text/javascript',body:'window.alicePublishedWriting=[{id:"fixture",title:"Test publication",category:"essay",language:"en",date:"2026-01-01",body:"Test paragraph."}];'}));
+    for(const name of pages){
+      await page.goto(base+'/'+name);
+      const result=await page.evaluate(()=>({
+        viewport:matchMedia('(max-width:760px)').matches,
+        over:document.documentElement.scrollWidth>innerWidth+1,
+        drafts:!!document.querySelector('#draftGallery,#designDialog,#draftWriting,#writingEditor,#openDesignForm,#newWriting'),
+        privateText:document.body.innerText.includes('Private design draft')||document.body.innerText.includes('Private essay'),
+        broken:[...document.images].filter(i=>i.complete&&i.naturalWidth===0).length
+      }));
+      if(result.viewport!==mobile||result.over||result.drafts||result.privateText||result.broken)warnings.push(width+' '+name+' '+JSON.stringify(result));
+      if(name==='writing.html'){
+        await page.getByRole('button',{name:'Test publication'}).click();
+        if(!await page.locator('#writingReader').isVisible())warnings.push(width+' writing reader failed');
+        await page.locator('#closeReader').click();
+        await page.locator('[data-category="film"]').click();
+        if(await page.locator('.writing-entry').count())warnings.push(width+' archive filter failed');
+        await page.locator('[data-category="all"]').click();
+      }
+      if(name==='about.html'){
+        for(const language of ['pt','it','en']){
+          await page.locator('[data-lang="'+language+'"]').first().click();
+          if(await page.locator('html').getAttribute('lang')!==language)warnings.push(width+' about language failed');
+        }
+      }
+      if(width===390||width===1440)await page.screenshot({path:'responsive-previews/'+width+'-'+name.replace('.html','.png'),fullPage:true});
+    }
+    await page.close();
+  }
+  if(warnings.length){console.error(warnings.join('\n'));process.exitCode=1}
+  else console.log('All 60 page/viewport combinations passed; previews saved.');
+}finally{await browser?.close();server.kill()}

@@ -8,39 +8,29 @@ setLanguage(lang);
 const writingList=document.getElementById("publishedWriting");
 if(writingList){
  const w=(key)=>writingDict[lang][key]||key;
- const key="alice-writing-drafts-v1";
  const validItem=x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.body==="string"&&["essay","film","note"].includes(x.category);
  const published=(Array.isArray(window.alicePublishedWriting)?window.alicePublishedWriting:[]).filter(validItem);
- let drafts=[],filter="all",editing=null,reading=null;
- try{const a=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(a))drafts=a.filter(validItem)}catch{}
- const editor=document.getElementById("writingEditor"),reader=document.getElementById("writingReader"),form=document.getElementById("writingForm");
- const fields={title:document.getElementById("writingTitle"),category:document.getElementById("writingCategory"),language:document.getElementById("writingLanguage"),body:document.getElementById("writingBody")};
- const status=document.getElementById("writerStatus"),empty=document.getElementById("writingEmpty");
+ let filter="all",reading=null;
+ const reader=document.getElementById("writingReader"),empty=document.getElementById("writingEmpty");
  const categoryName=category=>w({essay:"writingEssay",film:"writingFilm",note:"writingNote"}[category]);
- function save(next){try{localStorage.setItem(key,JSON.stringify(next));drafts=next;return true}catch{return false}}
  function node(tag,cls,value){let n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
  function button(text,fn,cls){let b=node("button",cls,text);b.type="button";b.addEventListener("click",fn);return b}
  function dateText(d){if(!d)return "";try{return new Intl.DateTimeFormat(lang==="pt"?"pt-BR":lang,{year:"numeric",month:"short",day:"numeric"}).format(new Date(d+"T12:00:00"))}catch{return d}}
- function entry(item,draft){
-  const row=node("article","writing-entry"),meta=node("div","entry-meta",[draft?w("writingDraftTag"):categoryName(item.category),draft?categoryName(item.category):"",item.language?.toUpperCase(),dateText(item.date)].filter(Boolean).join(" · "));
+ function entry(item){
+  const row=node("article","writing-entry"),meta=node("div","entry-meta",[categoryName(item.category),item.language?.toUpperCase(),dateText(item.date)].filter(Boolean).join(" · "));
   const copy=node("div");let title=button(item.title,()=>openReader(item),"entry-title");copy.append(title,node("p","entry-excerpt",item.body.trim().replace(/\s+/g," ").slice(0,180)+(item.body.length>180?"…":"")));
   const actions=node("div","entry-actions");
-  if(draft){actions.append(button(w("writingEdit"),()=>openEditor(item)),button(w("writingDelete"),()=>{if(confirm(w("writingConfirm"))){if(save(drafts.filter(x=>x.id!==item.id)))render();else alert(w("writingError"))}}))}else actions.append(button(w("writingRead"),()=>openReader(item)));
+  actions.append(button(w("writingRead"),()=>openReader(item)));
   row.append(meta,copy,actions);return row;
  }
  function render(){
   writingList.replaceChildren();
   const result=published.filter(x=>filter==="all"||x.category===filter);
-  for(const x of result)writingList.append(entry(x,false));
+  for(const x of result)writingList.append(entry(x));
   empty.hidden=result.length>0;empty.querySelector("p").textContent=w(filter==="all"?"writingEmpty":"writingNoMatch");
-  const dl=document.getElementById("draftWriting");dl.replaceChildren();for(const x of drafts)dl.append(entry(x,true));
  }
- function openEditor(item=null){editing=item;form.reset();fields.title.value=item?.title||"";fields.category.value=item?.category||"essay";fields.language.value=item?.language||lang;fields.body.value=item?.body||"";status.textContent="";document.getElementById("writerHeading").textContent=w(item?"writingEdit":"writingNew");editor.showModal();fields.title.focus()}
  function openReader(item){reading=item;document.getElementById("readerTitle").textContent=item.title;document.getElementById("readerMeta").textContent=[categoryName(item.category),item.language?.toUpperCase(),dateText(item.date)].filter(Boolean).join(" · ");let body=document.getElementById("readerBody");body.replaceChildren();body.lang=item.language||lang;for(const para of item.body.trim().split(/\n\s*\n/)){if(para.trim())body.append(node("p","",para))}reader.showModal()}
- document.getElementById("newWriting").addEventListener("click",()=>openEditor());
- document.getElementById("closeWriter").addEventListener("click",()=>editor.close());
  document.getElementById("closeReader").addEventListener("click",()=>reader.close());
- form.addEventListener("submit",e=>{e.preventDefault();const title=fields.title.value.trim(),body=fields.body.value.trim();if(!title||!body)return;const now=new Date();const date=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");const item={id:editing?.id||crypto.randomUUID(),title,body,category:fields.category.value,language:fields.language.value,date};let next=editing?drafts.map(x=>x.id===editing.id?item:x):[item,...drafts];if(!save(next)){status.textContent=w("writingError");return}editor.close();render()});
  document.getElementById("exportWriting").addEventListener("click",()=>{if(!reading)return;const markdown="# "+reading.title+"\n\n"+reading.date+" · "+categoryName(reading.category)+" · "+reading.language+"\n\n"+reading.body+"\n";let a=document.createElement("a");let url=URL.createObjectURL(new Blob([markdown],{type:"text/markdown;charset=utf-8"}));a.href=url;a.download=reading.title.replace(/[^a-zA-Z0-9_-]+/g,"-").slice(0,70)||"writing";a.download+=".md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  document.querySelectorAll("#archiveFilters button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.category;document.querySelectorAll("#archiveFilters button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn===b)));render()}));
  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",render));render();

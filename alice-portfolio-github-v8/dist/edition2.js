@@ -6,22 +6,5 @@ it:{homeNav:"Home",aboutNav:"CHI SONO",designNav:"PROGETTI\nDI DESIGN",designHea
 for(const l of Object.keys(more)){Object.assign(translations[l],more[l]);for(const [key,title,sub] of [["ambulance","ambulanceActual","researchTitle"],["culture","cultureActual","probabilityTitle"],["aws","awsActual","engineeringTitle"],["flo","floActual","designProjectTitle"]]){data[key][l][1]=more[l][title];data[key][l][2]=more[l][sub]}}
 setLanguage(lang);
 const projectTitleKeys={ambulance:"ambulanceActual",culture:"cultureActual",aws:"awsActual",flo:"floActual"};
-const projectAria=()=>document.querySelectorAll(".visual-project").forEach(b=>b.setAttribute("aria-label",more[lang][projectTitleKeys[b.dataset.case||b.dataset.project]]));
+const projectAria=()=>document.querySelectorAll(".visual-project").forEach(b=>{const label=more[lang][projectTitleKeys[b.dataset.case||b.dataset.project]];if(label)b.setAttribute("aria-label",label)});
 projectAria();document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",projectAria));
-const gallery=document.getElementById("draftGallery");
-if(gallery){
-const form=document.getElementById("designForm"),dlg=document.getElementById("designDialog"),status=document.getElementById("designStatus"),title=document.getElementById("draftTitle"),kind=document.getElementById("draftKind"),desc=document.getElementById("draftDescription"),file=document.getElementById("draftImage");let items=[],editing=null;
-try{const stored=JSON.parse(localStorage.getItem("alice-design-drafts")||"[]");if(Array.isArray(stored))items=stored.filter(x=>x&&typeof x.title==="string"&&typeof x.id==="string")}catch{}
-function save(next){try{localStorage.setItem("alice-design-drafts",JSON.stringify(next));items=next;return true}catch{return false}}
-function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function openEditor(item=null){editing=item;form.reset();title.value=item?.title||"";kind.value=item?.kind||"";desc.value=item?.desc||"";status.textContent="";dlg.showModal();title.focus()}
-function renderDrafts(){gallery.replaceChildren();for (const item of items){
-const a=el("article","project-spread draft-project");const art=el("div","draft-art"+(item.img?"":" no-img"));if(item.img&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(item.img)){const im=el("img");im.src=item.img;im.alt=item.title;art.append(im)}
-const info=el("div","project-info");info.append(el("p","draft-badge",more[lang].draftLabel),el("p","project-meta",item.kind||""),el("h2","",item.title),el("p","",item.desc||""));const actions=el("div","draft-actions");const edit=el("button","small-link",more[lang].editDraft),remove=el("button","small-link",more[lang].removeDraft);edit.type=remove.type="button"; edit.addEventListener("click",()=>openEditor(item));remove.addEventListener("click",()=>{if(save(items.filter(x=>x.id!==item.id)))renderDrafts()});actions.append(edit,remove);info.append(actions);a.append(art,info);gallery.append(a)}}
-document.getElementById("openDesignForm").addEventListener("click",()=>openEditor());
-document.getElementById("closeDesign").addEventListener("click",()=>dlg.close());
-form.addEventListener("submit",async e=>{e.preventDefault();status.textContent="";const f=file.files[0];if(f&&(f.size>2*1024*1024||!/^image\/(png|jpeg|webp|gif)$/.test(f.type))){status.textContent=more[lang].imageError;return}
-let img=editing?.img||"";if(f){try{img=await new Promise((resolve,reject)=>{const r=new FileReader;r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}catch{status.textContent=more[lang].imageError;return}}
-const item={id:editing?.id||crypto.randomUUID(),title:title.value.trim(),kind:kind.value.trim(),desc:desc.value.trim(),img};if(!item.title){title.focus();return}const next=editing?items.map(x=>x.id===item.id?item:x):[...items,item];if(!save(next)){status.textContent=more[lang].draftError;return}dlg.close();renderDrafts()});
-document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",renderDrafts));renderDrafts();
-}

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "build": "node scripts/check.mjs"
+    "build": "node scripts/check.mjs && node scripts/test-public.mjs",
+    "test:responsive": "node scripts/test-responsive.mjs"
   }
 }
