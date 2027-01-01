@@ -59,3 +59,10 @@
 .case-intro,.case-piece:nth-child(n){border:0}
 .case-piece:nth-child(even)::before{right:auto;left:-70px;top:-120px}
 @media(prefers-reduced-motion:reduce){.front-page .art-link,.front-page .gate-link,.front-page .composition-link{transition:none!important}}
+
+/* AdLibs update: bring the portrait section forward, restore the warm yellow.
+   The existing SVG's image data and print filter are unchanged. */
+.front-page .index-collage-one{aspect-ratio:1440/625;min-height:300px}
+.front-page .index-collage-two{background:var(--yellow)}
+.front-page .art-link.nav-person{background:var(--yellow);color:var(--ink)}
+.front-page .art-link.nav-person:hover,.front-page .art-link.nav-person:focus-visible{background:var(--ivory);color:var(--ink)}

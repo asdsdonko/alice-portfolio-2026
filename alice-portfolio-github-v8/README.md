@@ -1,6 +1,6 @@
 # Alice Dos Santos — Um Filme em Construção
 
-Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **Continuous Edition** is based on the actual GitHub main snapshot `d2febec3286f2641d9fd669cc27ebb1d3b70c613`. All 40 original asset files, the original seven stylesheets, JavaScript content, case studies, translations and published data are preserved. Changes are additive, apart from the decorative navigation suffix removal and updates to the editable mobile stylesheet.
+Static, multilingual editorial portfolio in HTML, SVG, CSS and JavaScript. No framework, database, API secrets or public editor. This **AdLibs Edition** is based on GitHub main commit `5e173fcd1d29dfc4d384d32add6d104e17962e1e`. It adds a full AdLibs case study and makes three targeted homepage adjustments; the previously approved Continuous Edition is retained. No changes were pushed to GitHub.
 
 ## Update the existing GitHub repository safely
 
@@ -12,15 +12,15 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
    cd alice-portfolio-2026
    ```
 2. If already cloned, run `git pull` and check `git status`. Keep or commit any uncommitted edits before continuing. If new commits exist after the snapshot above, compare/merge those changes rather than overwriting them.
-3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
+3. Extract the ZIP outside the repository. Copy the contents of the extracted `alice-portfolio-adlibs-edition/alice-portfolio-github-v8/` into the existing same-named folder. Review the diff before committing. On macOS, merge/copy individual files instead of replacing a folder that may contain newer work.
 4. From inside the project folder, run `npm run build` and `npm run dev` (Node 20+). Open http://localhost:3000.
 5. Use a review branch or a GitHub pull request if you'd like a Vercel preview before publishing:
    ```sh
-   git switch -c continuous-edition
+   git switch -c adlibs-edition
    git add .
    git diff --cached --stat
-   git commit -m "Evolve typography and cinematic section transitions"
-   git push -u origin continuous-edition
+   git commit -m "Add AdLibs case study and refine homepage"
+   git push -u origin adlibs-edition
    ```
    Open a pull request to main, inspect the preview, and merge only when satisfied. You can instead commit to main directly if you want immediate production deployment.
 6. On Vercel: Framework Other; Root Directory `alice-portfolio-github-v8`; Build Command `npm run build`; Output Directory `dist`; Production Branch `main`. No environment variables. After the merge, check Deployments for the latest commit and Ready status. Don't redeploy an older snapshot. Hard refresh if your browser retains the old site.
@@ -46,7 +46,7 @@ The ZIP contains the repository layout, including the existing `alice-portfolio-
 | dist/style.css, dist/edition2.css through edition7.css | Original desktop and earlier styles
 | dist/edition8.css | Continuous edition typography and cut-paper seams; all screens |
 | dist/assets/fonts/ | Self-hosted open-license typefaces (with OFL license files) | |
-| dist/mobile.css | Pocket edition, loaded last; all rules restricted to small screens |
+| dist/mobile.css | Pocket edition, loaded before the AdLibs-specific sheet; all rules restricted to small screens |
 | dist/assets/mobile-opening.svg | Mobile-specific opening title composition |
 | dist/assets/ | Photos, SVG collages, project graphics |
 | dist/assets/references/ | Historical art and cinema reference images |
@@ -127,7 +127,7 @@ SVG collages (especially index-person.svg desert composition and cover-about.svg
 
 ## Pocket edition: edit mobile separately
 
-mobile.css loads after edition8.css on all ten pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. The earlier desktop sheets remain unchanged; edition8.css supplies the new cross-screen display typography and montage seams. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into five independently angled cut-paper entrances with extra stock beneath the original name plate, rather than regular rows. Edit that SVG if you want a different type composition on phones.
+mobile.css loads after edition8.css on all eleven pages. Every rule is limited to screen widths 760px and below, with additional rules below 380px. The earlier desktop sheets remain unchanged; edition8.css supplies the new cross-screen display typography and montage seams. The mobile opener uses dist/assets/mobile-opening.svg (letters, intersecting shapes, rings) over the existing genuine portrait; mobile navigation is integrated into five independently angled cut-paper entrances with extra stock beneath the original name plate, rather than regular rows. Edit that SVG if you want a different type composition on phones.
 
 Find the page-specific block in mobile.css:
 - Opening: .front-page .poster, .hero-photo, .hero-tag, navigation patches and film-strip.
@@ -148,16 +148,16 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run test:responsive
 ```
-This starts a temporary local server and checks all ten pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working Chromium executable, so the real-browser test and screenshot review have not been completed here. The build, original-file comparison, local HTTP serving and estimated transformed label bounds passed. The label estimates cover seven widths (320, 350, 380, 390, 430, 600, 760) in all three languages. This is not a substitute for rendering. The browser test additionally checks opening navigation hit targets in all languages. Run it and review the Vercel preview before merging.
+This starts a temporary local server and checks all eleven pages at six widths, includes a disposable test essay and local drafts to verify publishing isolation, tests language switching, and writes full-page screenshots in responsive-previews/ (gitignored). It doesn't change your content or GitHub. The execution environment used to create this ZIP lacked a working Chromium executable, so the real-browser test and screenshot review have not been completed here. The build verifies links, JavaScript syntax, public editing isolation, all eight asset hashes and dimensions, translation keys and a lightbox interaction fixture. The new browser test also checks the AdLibs lightbox and language controls. This is not a substitute for rendering. The browser test additionally checks opening navigation hit targets in all languages. Run it and review the Vercel preview before merging.
 
 ## Reference images
 
-Historical reference images remain credited in the inspiration page (MoMA, Musée des Arts Décoratifs, Fondazione Bonotto, Museo Jumex, Film Forum and Criterion). Review all necessary image permissions and licensing before public publication; replace or link to originals where appropriate. Personal photos and published project details are in the source. No new personal photographs or external reference images were added in this update.
+Historical reference images remain credited in the inspiration page (MoMA, Musée des Arts Décoratifs, Fondazione Bonotto, Museo Jumex, Film Forum and Criterion). Review all necessary image permissions and licensing before public publication; replace or link to originals where appropriate. Personal photos and published project details are in the source. No new personal photographs or external reference images were added; the eight supplied AdLibs PNGs are included unchanged.
 
 
 ## Continuous Edition — art direction and editing notes
 
-The original name artwork, split-screen photos, photographic filters, desert picture, stock film frames, independent ink letters, references, language choices and page identities remain as approved. No AI retouching, upscaling, replacements, or changed source crops. All forty assets in the downloaded repo compare byte-for-byte with the new package. Only page stylesheet links and decorative navigation suffixes changed in the HTML. The original JavaScript text files and published writing data are byte-identical.
+The original name artwork, split-screen photos, photographic filters, desert picture, stock film frames, independent ink letters, references, language choices and page identities remain as approved. No AI retouching, upscaling, replacements, or changed source crops. The previous Continuous Edition art direction is retained. This AdLibs update changes only the yellow fill in the desert/About collage SVG, homepage tagline and montage proportions, and adds a Design listing and case study. The original published writing data remain byte-identical.
 
 - **Typography:** Jost Bold (geometric modernist); Barlow Condensed Bold (elongated print headlines); Bodoni Moda Bold Italic (high-contrast Italian-style editorial lettering). Each is bundled locally with its SIL Open Font License. The large Alice/dos/santos SVG is untouched. Body copy is untouched. Change `--display-geo`, `--display-cond`, or `--display-italic` in edition8.css to try alternative pairings; search the per-title selectors to swap a single face. Avoid text shadows or cloned offset type.
 - **Continuous montage:** the opening reel and interchapter film strip sit across angled seams. Their original images and perforations remain; the carrier uses existing teal, blue and berry inks. `--splice` controls overlap amount. The writing entrance has an angled leading edge; thick black divider borders are removed from secondary spreads, case studies and inspiration pages.
@@ -168,6 +168,30 @@ The original name artwork, split-screen photos, photographic filters, desert pic
 
 ### ZIP structure (important)
 
-This archive has exactly one top-level folder, `alice-portfolio-github-v8/`. It belongs **at the root of alice-portfolio-2026**, alongside the repository README, not inside another same-named folder. The deployable site is inside `alice-portfolio-github-v8/dist/`.
+This archive has one uniquely named outer folder, `alice-portfolio-adlibs-edition/`, containing `alice-portfolio-github-v8/`. Discard the outer folder when merging. It belongs **at the root of alice-portfolio-2026**, alongside the repository README, not inside another same-named folder. The deployable site is inside `alice-portfolio-github-v8/dist/`.
 
 If GitHub's browser upload refuses directories, use GitHub Desktop (clone the existing repository, open its local folder in Finder, merge the extracted project's files, then review and commit) or the terminal commands above. Do not upload the ZIP itself or a nested wrapper folder. An optional pull request is the safest way to review Vercel's preview before publishing.
+
+
+## AdLibs 2025 — editing the case study
+
+- `dist/project-adlibs.html`: all sections, captions, image links and the future video area.
+- `dist/adlibs.css`: warm paper/chocolate/burgundy palette, diagonal spreads, cover, gallery, and separate phone layouts in the max-width:760px block. These selectors are scoped to the new project or Design listing. Edit angle and grid placement independently for each figure.
+- `dist/adlibs.js`: English, Brazilian Portuguese and Italian text; accessible image expansion. The original PNGs are available through regular links when JS is disabled.
+- `dist/assets/adlibs/`: eight original PNGs. The gallery uses their real dimensions, no image filters or resampling; the cover and listing reuse portions of the imagery as collage. For future asset replacements update each image's width and height and the expected hash in `scripts/test-adlibs.mjs` (run `shasum -a 256 filename.png` on macOS).
+- `dist/index.html` and `dist/script.js`: new tagline. `dist/edition8.css` and `dist/mobile.css`: final appended montage adjustments. `dist/assets/index-person.svg`: the About-side paper fill only, restored to yellow; its embedded desert photograph is untouched.
+
+### Add the commercial later
+
+1. Place your MP4 in `dist/assets/adlibs/commercial.mp4`.
+2. Open `dist/project-adlibs.html` and find `<div class="ad-video-slot" id="adVideo">`. Replace its placeholder paragraph and comment with:
+   ```html
+   <video controls preload="metadata">
+     <source src="assets/adlibs/commercial.mp4" type="video/mp4">
+     Your browser does not support video.
+   </video>
+   ```
+3. If you have captions, add a WebVTT file and a `<track>` inside the video element. Confirm the video loads and plays on your local preview. Keep it reasonably compressed; for a large video use a hosted embed instead of committing it.
+4. Commit both the new HTML and MP4 (or embed) to your review branch. The commercial section is already styled for 16:9 video and does not autoplay.
+
+No actual commercial video has been supplied yet; the page has a noninteractive placeholder instead.

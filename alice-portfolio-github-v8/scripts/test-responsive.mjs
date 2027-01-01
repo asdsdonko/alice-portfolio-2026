@@ -56,6 +56,23 @@ try{
         if(await page.locator('.writing-entry').count())warnings.push(width+' archive filter failed');
         await page.locator('[data-category="all"]').click();
       }
+      if(name==='project-adlibs.html'){
+        const figures=page.locator('.ad-zoom');
+        if(await figures.count()!==8)warnings.push(width+' AdLibs figure count');
+        for(const figure of await figures.all()){
+          await figure.scrollIntoViewIfNeeded();
+          if(!await figure.locator('img').evaluate(async image=>{try{await image.decode();return image.naturalWidth>0}catch{return false}}))warnings.push(width+' AdLibs image failed');
+        }
+        for(const language of ['pt','it','en']){
+          await page.locator('.chapter-language [data-lang="'+language+'"]').first().click();
+          if(await page.locator('html').getAttribute('lang')!==language)warnings.push(width+' AdLibs language failed');
+          const first=figures.first();
+          await first.click();
+          if(!await page.locator('#adLightbox').isVisible()||!await page.locator('#adLarge').getAttribute('src'))warnings.push(width+' AdLibs lightbox failed');
+          await page.locator('#adClose').click();
+        }
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+      }
       if(name==='about.html'){
         for(const language of ['pt','it','en']){
           await page.locator('[data-lang="'+language+'"]').first().click();
@@ -67,5 +84,5 @@ try{
     await page.close();
   }
   if(warnings.length){console.error(warnings.join('\n'));process.exitCode=1}
-  else console.log('All 60 page/viewport combinations passed; previews saved.');
+  else console.log('All '+pages.length*6+' page/viewport combinations passed; previews saved.');
 }finally{await browser?.close();server.kill()}
